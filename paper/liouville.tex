@@ -1,0 +1,870 @@
+% Compile with pdflatex twice, with the two supplied figures in this directory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.89]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,graphicx,xcolor,fancyhdr,booktabs,array,titlesec}
+\usepackage[left=25.6mm,right=25.6mm,top=26mm,bottom=26mm,headheight=24pt,headsep=15pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{172B39}
+\definecolor{sea}{HTML}{006B62}
+\definecolor{dim}{HTML}{485E68}
+\definecolor{fine}{HTML}{AFC7C5}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+ bookmarksnumbered=true,pdfauthor={},pdftitle={The Liouville-Sign Constant Is Binary Disjunctive},
+ pdfsubject={A companion to a conditional Lean proof of recurrence of finite Liouville sign patterns}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus .5pt minus .5pt}
+\linespread{1.035}
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\newcommand{\hd}[1]{{\sffamily\fontsize{8.3}{10}\selectfont\bfseries\color{dim}\textls[90]{#1}}}
+\newcommand{\running}{}
+\newcommand{\proofrefs}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hd{LIOUVILLE SIGN PATTERNS}}
+\fancyhead[R]{\hd{\running}}
+\fancyfoot[L]{{\sffamily\fontsize{8.5}{10}\selectfont\color{dim}\proofrefs}}
+\fancyfoot[R]{{\sffamily\small\bfseries\color{ink}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fine}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\color{ink}\fontsize{18}{21}\selectfont\bfseries}{\textcolor{sea}{\thesection}}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\newcommand{\pagepart}[3]{\clearpage\renewcommand{\running}{#1}\section{#2}\label{#3}}
+\newcommand{\files}[1]{\renewcommand{\proofrefs}{\textcolor{sea}{\textbf{Lean}}\quad #1}}
+\newcommand{\lead}[1]{\par\smallskip{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\ruleline}{\par{\color{fine}\hrule height .55pt}\par}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathcal P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\exref}[1]{\hyperref[inputs]{\textup{[#1]}}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{opening}
+\setlength{\parskip}{7pt}
+\files{Digits \enspace / \enspace LaunchFinish \enspace / \enspace TowerLiterature}
+\pdfbookmark[1]{The Liouville-Sign Constant Is Binary Disjunctive}{title}
+{\fontsize{20}{25}\selectfont\bfseries The Liouville-Sign Constant Is Binary Disjunctive\par}
+\medskip
+\ruleline
+\medskip
+\textbf{Abstract.}
+Assuming the external results in \S\ref{inputs}, including the generalized Riemann
+hypothesis for Dirichlet $L$-functions, every finite pattern of Liouville signs
+occurs arbitrarily far out. A missing word of length $k$ would let us predict
+signs with arbitrarily small error while covering at least a fraction
+$(2-\varepsilon)/k$ of the sites, for any $\varepsilon>0$. Conditioning on the
+number of prime divisors in a chosen band turns even this sparse information
+into a prediction that persists on successively longer intervals. A short-interval estimate for polynomial nilsequences then
+rules it out. We explain the argument of the accompanying Lean proof.
+
+\lead{The number}
+Let $\Omega(n)$ count prime factors with multiplicity, with $\Omega(1)=0$. The Liouville
+function $\la(n)=(-1)^{\Omega(n)}$ determines a real number
+\[
+ b_n=\frac{1-\la(n)}2,\qquad
+ \xi=\sum_{n=1}^{\infty}\frac{b_n}{2^n}.
+\]
+Both bits recur at powers of two, since $\la(2^j)=(-1)^j$. Thus the expansion is
+unambiguous. In the first 24 digits the word $1100$ starts at positions $7$, $12$ and $19$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{first-digits.pdf}
+\end{center}
+\smallskip
+\ruleline
+\smallskip
+\textbf{\color{sea}Theorem.}\quad
+\emph{Assume the inputs of \S\ref{inputs}. For every $k\ge1$, every $w\in\{0,1\}^k$
+and every $N\ge1$, there exists $n\ge N$ such that}
+\[
+                    (b_n,b_{n+1},\ldots,b_{n+k-1})=w.
+\]
+\smallskip
+\ruleline
+\smallskip
+A real number is \emph{binary disjunctive} if its binary expansion contains every
+finite word. The theorem gives arbitrarily late occurrences. In signs the block
+prescribed by $w$ is $s_i=1-2w_i$ for $0\le i<k$. The conclusion leaves the
+frequencies of the words open.
+
+\lead{Context}
+Tao and Ter\"av\"ainen proved that all sixteen four-sign words have positive lower
+natural density \exref{3}. Matom\"aki, Radziwi\l\l, Tao, Ter\"av\"ainen and Ziegler
+proved that the number of length-$k$ words grows faster than every fixed power of
+$k$ \exref{11}. Here the target is all $2^k$ words.
+
+\lead{The key step}
+A forecast may abstain almost everywhere. What matters is that its successes
+outweigh its errors. We divide out a prime in every possible way and compare
+the resulting averages on integers with exactly $j$ prime divisors in a chosen
+band. The squared error in \eqref{variance} falls like $1/j$, even though the
+integers being sampled become very rare.
+
+\lead{How to read the proof}
+Sections \ref{words}--\ref{return} give the contradiction from a missing word,
+isolating the short-interval estimate in \S\ref{return}. Sections \ref{graph}--\ref{twist}
+explain its proof. We give the central calculations in full and refer to the indicated
+Lean modules for the longer estimates. The final section records which statements
+are imported as axioms, including the coordinate conventions that need independent
+review.
+
+\setlength{\parskip}{4pt plus .5pt minus .5pt}
+\pagepart{FROM WORDS TO PREDICTIONS}{Two predictions from one missing word}{words}
+\files{PrimeSelection \enspace / \enspace Replacement \enspace / \enspace TilePartition \enspace / \enspace ExactTiles \enspace / \enspace LabelRate}
+Suppose a sign word $s$ never occurs beyond some point. Appending signs if necessary,
+take $k\ge4$. On $X<n\le X^2$ use the probability measure
+\[
+ \mu_X(n)=\frac{1/n}{\sum_{X<m\le X^2}1/m}.
+\]
+Write $\PP_X,\E_X$ for probability and expectation. The indicator of $s$ at $n$ is
+$2^{-k}\prod_{i<k}(1+s_i\la(n+i))$. Subtract the corresponding indicator of $-s$.
+Only odd products survive. By odd logarithmic Chowla \exref{3}, their averages tend
+to zero. Thus the probability of seeing \emph{either} word tends to zero.
+
+\lead{Two forced sites}
+Suppose $p_i\in[0,1]$ is a proposed probability of matching $s_i$ at site $i$. Consider
+\[
+ \Psi(p)=\prod_{i<k}p_i+\prod_{i<k}(1-p_i).
+\]
+If $\Psi(p)<\tau^k$ with $0<\tau<1/2$, some $p_i<\tau$ and some $p_j>1-\tau$.
+These must be different sites. The first predicts $-s_i$, the second predicts $s_j$.
+We need a single rule on the integers that produces these probabilities and
+makes few errors on the sites it predicts.
+
+\lead{The prediction lemma}
+For each $r>0$ there is a sequence $X\to\infty$ with forecasts
+$Q_X,D_X\colon\N\to\{-1,0,1\}$. Write $Q,D$ for these arrays, with $0$ meaning
+abstention. They satisfy
+\begin{equation}\label{cov}
+ D(n)\in\{0,\la(n)\},\qquad
+ k\,\PP_X(D\ne0)>2-r,\qquad k\,\PP_X(Q\ne D)<r.
+\end{equation}
+Here $Q$ is a forecast made separately on intervals called tiles. A bounded number
+of Boolean tests on each tile determine it. At each fixed accuracy they admit polynomial
+nilsequence approximations in normalized $L^1$, uniformly over tiles. The truthful array $D$ has entropy
+$o(B)$ on blocks of length $B\to\infty$, $B=o(X)$, with origin sampled by $\mu_X$.
+
+\lead{Why the lemma holds}
+For a prime $p$, the progression $pm,pm+p,\ldots$ has the signs at $m,m+1,\ldots$
+reversed, since $\la(pn)=-\la(n)$. Its complementary-pair indicator is unchanged.
+An entropy decrement selects a band of prime differences for which the same small
+average holds without the divisibility condition on the origin. The Gowers estimate
+for primes \exref{4} replaces the primes by differences coprime to a fixed primorial.
+
+Let $A(n)$ predict the probability of a positive sign from a finite, distant stretch
+of the past. In the
+progression average, repeated Cauchy--Schwarz isolates a latest site whose prediction
+error is orthogonal to the earlier observations. This permits replacement by the
+remote probabilities. On each tile, refine a partition using \exref{5} until the
+residual has small $U^k$ norm. Replacing $A$ by its cell means $G$ then changes
+the progression average by arbitrarily little.
+
+For difference $q$ take $p_i=G(n+iq)$ if $s_i=1$ and $1-G(n+iq)$ otherwise.
+The fraction of progressions with $\Psi\ge\tau^k$ is at most $\E\Psi/\tau^k$.
+Thus almost every progression has two sites marked by $G$ near $0$ or $1$.
+Averaging the number of marks and using approximate translation invariance gives
+a marked proportion at least $(2-o(1))/k$ as the errors go to zero.
+
+A label is remotely predictable if for any fixed gap and accuracy a finite stretch
+of signs before the gap predicts it to that accuracy in mean. Choose a truthful
+array of such labels of maximal limiting coverage. Maximality and calibration
+bound the confident remote forecasts it omits.
+Since $A-G$ sums to zero on each cell, the corresponding loss for the tile
+forecasts is small too. Retaining marks that agree with the labels gives $D$
+and \eqref{cov}. Encoding labels and tile tests gives the entropy bound.
+
+\pagepart{FROM WORDS TO PREDICTIONS}{Looking at integers with many prime divisors}{counts}
+\files{CountFrequency \enspace / \enspace LogSeed \enspace / \enspace CommonMoment \enspace / \enspace MixedDivision \enspace / \enspace Counts}
+Take $r=1/4$ and pass to a subsequence on which $\PP_X(D\ne0)\to m$.
+By \eqref{cov}, $km\ge7/4$. Realign to shorter tiles of width $L_b$ for some $b>0$,
+where $L_c=\max(1,\lfloor(\log X)^c\rfloor)$. Approximate $Q$ on them by a
+bounded-complexity array $g$, $|g|\le1$, with $\E_X|Q-g|\le 1/(2k)$. Hence
+\[
+ \E_X|D-g|\le 2\PP_X(D\ne Q)+\E_X|Q-g|\le 1/k.
+\]
+The margin $m-1/k$ is positive even for a very long word.
+
+\lead{A second band of primes}
+For a sufficiently small fixed $a>0$, set $R=(\log X)^a$ and
+\[
+ \B=\{p\text{ prime}:R^4<p\le R^8\},\quad
+ Z_X=\sum_{p\in\B}\frac1p\longrightarrow Z=\log 2,\quad
+ N(n)=\#\{p\in\B:p\mid n\}.
+\]
+Take $8a<1$ and $9a\le b$. The product of the primes is $X^{o(1)}$, so the Chinese remainder
+theorem makes the divisibility indicators asymptotically independent under $\mu_X$.
+Their largest individual probability tends to zero. For every fixed $j\ge0$,
+\begin{equation}\label{poisson}
+ \PP_X(N=j)\ \longrightarrow\ \pi_j=e^{-Z}Z^j/j!>0.
+\end{equation}
+Write $\ell_j(f)=\lim_X\E_X[\la f\mid N=j]$. We take these limits for fixed
+$j$ along a common subsequence.
+
+\lead{Why the prediction survives conditioning}
+The count lemma says that conditioning on $N=j$ changes the mean of a bounded,
+compressible observation by $o(1)$. The observations needed here have blocks of
+length $\lfloor R\rfloor$ describable to any fixed mean accuracy at entropy cost
+$o(R)$. On such a block each prime can hit at most once. Under uniform residues,
+changing the residue of $p$ affects at most two sites. The probability it affects
+any site is $O(R/p)$. For a fixed code the centered block sum
+against $\one_{N=j}$ therefore has log moment generating function $O(t^2 R)$
+for small $t$. Mixing the exponentials with the code probabilities permits
+selection of the observed code at a cost of its entropy. Dividing by $tR$ leaves
+$O(t)+o(1)/t$. Let $X\to\infty$ and then $t\downarrow0$. Apply the result to
+\[
+   \la(n)g(n)\ \ge\ |D(n)|-|D(n)-g(n)|.
+\]
+The entropy estimate for $D$ and compact polynomial parameter sets for $g$ give
+the required codes. Consequently $\ell_j(g)\ge m-1/k$ for every $j$. This argument
+makes no independence assumption about $\la$ and $N$.
+
+\lead{Dividing out one prime}
+On the slice $N=j\ge1$ put
+\[
+  R_j f(n)=-\frac1j\sum_{\substack{p\in\B\\p\mid n}} f(n/p).
+\]
+Writing $n=pu$ gives a weight $1/p$ and cancels the minus sign against
+$\la(pu)$. Terms with $p\mid u$ cost $O(\sum_{p\in\B}p^{-2})=o(1)$ for bounded
+$f$. The identity $j\pi_j=Z\pi_{j-1}$ therefore gives
+$\langle\la,R_j f\rangle_j=\ell_{j-1}(f)$, where the subscript denotes the
+conditional inner product. We next find one operator that fits all these averages.
+
+\lead{The space of forecasts}
+Use the limiting inner product $\ang{f}{h}=\lim_X\E_X fh$ on the chosen structured
+arrays, quotient by zero norm and complete. Let $W_i$ be the closed span of the
+structured arrays on tiles of width $H_i=L_b L_{2a}^{\,i}$. The spaces are nested
+with $W_{i+1}\subseteq W_i$ and $g\in W_0$. By the count lemma applied to
+products, restriction $J_j$ to each fixed slice is an isometry.
+
+\pagepart{FROM WORDS TO PREDICTIONS}{One operator for every count}{common}
+\files{ProjectedGroups \enspace / \enspace ReturnComparison \enspace / \enspace Counts \enspace / \enspace Fixed \enspace / \enspace Return}
+Remove the conditioning and form the raw average
+\[
+ Sf(n)=-Z_X^{-1}\!\!\sum_{\substack{p\in\B\\p\mid n}}f(n/p).
+\]
+Use $S$ also for its limiting realization in the larger space of square-integrable
+arrays. Let $Uf$ be its orthogonal projection onto $W_0$. Substitution of $n=pu$
+and the count lemma give, for $j\ge1$,
+\[
+ \ang{R_jf}{J_jh}_j=\ang{Uf}{h}
+ =-\lim_X\frac1{Z_X}\sum_{p\in\B}\frac{\E_X[f(n)h(pn)]}{p}.
+\]
+In particular $U$ is a contraction by Jensen's inequality for $R_j$.
+
+\lead{The same off-diagonal term}
+Expand the squares. Equal primes give the first terms below. For distinct primes
+write $n=pqu$ and use $Z^2\pi_{j-2}=j(j-1)\pi_j$ when $j\ge2$.
+The count lemma covers $f(pu)f(qu)$ for bounded generators, since a dilated
+$\lfloor R\rfloor$-block spans at most $R^9\le L_b+1$. Thus one quadratic form
+$B$ works in both identities
+\[
+ \norm{Sf}^2=Z^{-1}\norm f^2+B(f),\qquad
+ \norm{R_j f}_j^2=j^{-1}\norm f^2+(1-j^{-1})B(f).
+\]
+
+\lead{The projection estimate}
+For $f\in W_i$ the key analytic bound is
+\begin{equation}\label{projection}
+             \dist(Sf,W_{i+1})^2\le Z^{-1}\norm f^2.
+\end{equation}
+Split $\B$ into $K$ groups of nearly equal reciprocal mass. Project the $K$ parts
+of $Sf$ separately onto $W_{i+1}$. The residuals for different groups are
+orthogonal. Indeed the direct and inverse estimates \exref{5--7} reduce the cross
+term to comparing a cube average with its restriction to multiples of a prime
+from the other group. All cube variables must be restricted together.
+
+In a $d$-dimensional cube, each assignment of primes to vertices
+imposes congruences modulo the product of the \emph{distinct} assigned primes.
+Each such prime $p$ costs a density factor at most $1/p$. The testing prime is
+coprime to this modulus. Quantitative equidistribution on the resulting grids,
+with descent to rational kernels in the exceptional case, gives a vanishing
+averaged comparison error. The sum of the density factors over assignments is
+at most $(2^d+1+Z_X)^{2^d}$. The total error is therefore $o(1)$.
+For bounded generators the sum of the group energies is at most
+$Z^{-1}\norm f^2+O_f(1/K)$. Orthogonality and then $K\to\infty$ give
+\eqref{projection}, extended by continuity.
+
+\lead{The exact gain}
+Projection onto $W_0$ gives $B(f)\le\norm{Uf}^2$ by \eqref{projection} at $i=0$.
+Conversely $\norm{R_jf-J_jUf}_j^2=\norm{R_jf}_j^2-\norm{Uf}^2\ge0$.
+Letting $j\to\infty$ forces equality. Uniqueness of the closest point in
+\eqref{projection} now gives $UW_i\subset W_{i+1}$ and
+\begin{equation}\label{variance}
+ \boxed{\displaystyle j\,\norm{R_j f-J_jUf}_j^2=\norm f^2-\norm{Uf}^2.}
+\end{equation}
+There is no loss proportional to $1/\pi_j$, however rare the slice.
+
+\lead{A fixed prediction}
+Let $c=m-1/k>0$. Among $|f|\le1$ with $\liminf_j\ell_j(f)\ge c$ choose the
+unique vector $v$ of least norm. This set contains $g$ and is closed and convex
+since $\norm{\ell_j}\le1$. It is $U$-invariant by \eqref{variance}, which gives
+$|\ell_j(Uf)-\ell_{j-1}(f)|\le\norm f/\sqrt j$. Clipping to $[-1,1]$ costs
+zero in the limit since $|R_j f|\le1$. Minimality gives $Uv=v$.
+Hence $v\in W_i$ for every $i$ and $R_jv=J_jv$ for every $j\ge1$.
+All $\ell_j(v)$ are equal, so by \eqref{poisson} the ordinary correlation
+$\rho=\sum_j\pi_j\ell_j(v)$ is at least $c$.
+
+\pagepart{FROM WORDS TO PREDICTIONS}{Bringing the test back to a fixed scale}{return}
+\files{ShortIntervals \enspace / \enspace ReturnFit \enspace / \enspace ReturnStop \enspace / \enspace ReturnBottom \enspace / \enspace Return}
+Fix a compact nilmanifold $G/\Gamma$ with $G$ connected, simply connected and
+nilpotent. A polynomial nilsequence is $F(g(n)\Gamma)$. Bound the degree of $g$
+in rational coordinates and the Lipschitz norm of $F$, with $|F|\le1$.
+
+\lead{Short-interval estimate}
+For each fixed choice of the manifold and bounds, as $Y,H\to\infty$ with
+$\log\log Y=o(\log H)$ and $\log H=o(\log Y)$,
+\begin{equation}\label{short}
+ \frac1Y\sum_{Y\le x<2Y}\ \sup_{F,g}
+ \left|\frac1H\sum_{x<n\le x+H}\la(n) F(g(n)\Gamma)\right| \longrightarrow 0 .
+\end{equation}
+The supremum is taken separately on every window. Sections \ref{graph}--\ref{twist}
+give the argument for \eqref{short}. We first show why it suffices.
+
+\lead{The order of limits}
+The complexity of an approximation to $v$ can grow with the tile index.
+To use \eqref{short} at fixed complexity, move the \emph{test} down to a fixed scale.
+
+At index $A$ start with tiles $I$ of width $T=H_{2A+5}$. Fix the order $d$
+supplied by the direct and inverse estimates \exref{6}. For real $f$ write
+\[
+ \|f\|_{U^d(I)}^{2^d}=
+ \E_{t,h}\prod_{\omega\in\{0,1\}^d} f(t+\omega\cdot h),
+\]
+averaging over all integer cubes with every vertex in $I$. Let $C_{A,X}(f)$
+be the $2^d$-th root of their mean weighted by harmonic mass. Then
+$\lim_{A\to\infty}\limsup_{X\to\infty}C_{A,X}(\la)=0$.
+Otherwise the inverse theorem gives fixed complexity and positive correlation
+along a subsequence. Slide intervals of length $H_{2A+4}$ inside these tiles and
+split into dyadic ranges. The boundary loss tends to zero. Taking $A\to\infty$
+with $X$ sufficiently large for each $A$ gives the two scale conditions in
+\eqref{short}, a contradiction.
+
+\lead{Fitting a test}
+Choose a bounded representative $v_X$ by diagonal extraction and structured
+approximations $c_j$ to $v$ with norm error below $\delta_j=(j+1)^{-3}$.
+Fit $\la$ greedily against the inverse tests and one $c_j$ with $j\ge A$ sufficiently
+large. Each update with a large residual correlation reduces the mean square
+error by a fixed amount, even after clipping to $[-1,1]$. Thus finitely many
+updates make both the residual cube norm and its correlation with $c_j$ small.
+For $e_A=(A+1)^{-1}$ this gives a test $f=f_{A,X}$ satisfying
+\[
+ |\E_X[v_X f]|\ge\rho-e_A,\qquad C_{A,X}(f)\le u_A+e_A,\qquad u_A\longrightarrow0
+\]
+for each fixed $A$ and all sufficiently large $X$. The complexity may depend on $A$.
+
+\lead{Restriction}
+With prime weights $1/(pZ_X)$ the mixed identity and $Uv=v$ give
+$\E_{p,n}|c_A(pn)+v_X(n)|^2\le\delta_A^2+o(1)$. Starting at $s=1$, replace
+$f(sn)$ by $f(spn)$. The comparison in \S\ref{common} controls both the cube
+moment and the average of $c_A(n)f(sn)$ on restriction to multiples of $p$.
+Choose a prime good for both comparisons and the mean square bound.
+The correlation with $v_X$ then changes sign up to $3\delta_A$ and the cube
+norm on the restricted tiles increases by at most $\delta_A$.
+
+Stop at $s\ge L_{2a}^{2A}$. Since $L_{2a}\le p\le L_{2a}^5$, in at most
+$h=2(A+1)$ steps we reach $H_0\le T/s\le H_5$. Test now against a \emph{fixed}
+$c_B$ on tiles wider than $H_5$. Each returned interval crosses at most one
+boundary of these tiles. Smoothing that cut and using the direct estimate gives
+a constant $K_B$ independent of $A$ and
+\[
+ \rho\le 2\delta_B+K_B(u_A+e_A+h\delta_A)+e_A+3h\delta_A .
+\]
+Let $A\to\infty$, then $B\to\infty$. This gives $\rho\le0$, contradicting \S\ref{common}.
+
+\pagepart{SHORT INTERVALS}{From correlated windows to a graph}{graph}
+\files{NilCatalogFinish \enspace / \enspace LaunchMake \enspace / \enspace LaunchRare \enspace / \enspace LaunchEdges \enspace / \enspace LaunchAssemble}
+We prove \eqref{short} by induction on dimension, allowing a bounded periodic weight
+of fixed period on each interval. The case of dimension zero is the periodic case
+of the twist estimate in \S\ref{twist}, proved independently of the induction.
+Use $X$ for the dyadic scale in \eqref{short}. Suppose the mean there stays bounded
+away from zero. A finite uniform net for $F$ and a spacing selection give
+$\gg X/H$ starts $u\in[X,2X)$, separated by $L=100H$, with
+\begin{equation}\label{hit}
+ \left|\sum_{u<n\le u+H}\la(n)\,\omega_u(n) F(g_u(n)\Gamma)\right|
+ \ge\eta H .
+\end{equation}
+The observable $F$ is fixed, $|\omega_u|\le1$, and all weights have a common
+period. Put $Y=X/L$ and give start $u$ the coordinate $x=u/L$. For the
+finite graph argument we round the height $Y$ up to an integer.
+
+\lead{Excluding a slow direction}
+A horizontal character is a continuous real homomorphism $\chi$ on $G$ taking integer
+values on $\Gamma$. For each fixed nonzero such character and fixed degree and
+size bounds we can exclude, on the surviving windows, a decomposition
+\begin{equation}\label{exclude}
+ \chi(g_u(t))=U(t)+V(t),\qquad
+ |U(t)|\ll1\quad (|t-u|\le L),\qquad V(\Z)\subseteq\Z ,
+\end{equation}
+with $U,V$ polynomials. To see the dimension drop in \exref{10}, write
+$\chi(\Gamma)=r\Z$, choose $\alpha\in\Gamma$ with $\chi(\alpha)=r>0$ and put
+\[
+           h(t)=\alpha^{-U(t)/r}\,g_u(t)\,\alpha^{-V(t)/r}\in\ker\chi .
+\]
+The left factor varies slowly by polynomial interpolation. The right factor
+modulo $\Gamma$ is periodic at integer arguments, since $(\deg V)!\,V$ has
+integral coefficients. Freeze the left factor on a fixed fine subdivision and
+split the right factor into residue classes. Conjugating by each fixed right
+translate gives a test on the proper kernel, with a periodic weight. Induction
+makes such windows negligible for any fixed finite list of characters and
+bounds. A diagonal choice eventually excludes each fixed list.
+
+\lead{Putting many sums on the same interval}
+Averaging over prime divisors gives a full band $\Q=[P,2P)\cap\{\text{primes}\}$
+with $H^\alpha\ll P\le H^{1/10}$ for some fixed $\alpha>0$. For $\gg Y|\Q|$
+pairs $(u,q)$ the divided sum on $u<qn\le u+H$ has size $\gg H/P$, with
+phase $F(g_u(qn)\Gamma)$. To see the averaging, weight \eqref{hit} by the
+number of prime divisors in a union of bands divided by its mean. The second
+moment bounds the average error by a constant times the inverse square root
+of that mean. Taking $\alpha$ small makes the mean large. Now use
+$\la(qn)=-\la(n)$. Splitting the periodic weight into residues lets us keep a
+single class $n\equiv r\bmod d$ for all retained pairs.
+
+Group the pairs by $j=\lfloor Pu/(Hq)\rfloor$. There are $O(Y)$ cells and
+at most one pair per prime in each. All divided intervals in a cell fit into a
+window of length $\lceil2H/P\rceil+2$ starting at $\lfloor jH/P\rfloor$.
+The two logarithmic scale conditions persist. Splitting $j$ modulo $500$ restores
+the required separation, so lower-dimensional exceptions occupy $o(Y)$ cells.
+
+\lead{An edge}
+Off these exceptions the local sieve \exref{11} in the full group gives a comparable
+pair in every set of $k_0+1$ hits, for fixed $k_0$. Project to $G/G_3$, with
+$G_3=[G,[G,G]]$,
+by \exref{9}. Writing $b_x$ for the projected path, a pair gives an edge
+\begin{equation}\label{edge}
+ b_x(qt)=e(t)b_y(pt)\gamma(t),\qquad p<q,\quad |px-qy|\le P/10 .
+\end{equation}
+Here $\gamma(\Z)$ lies in the projected lattice and $e$ is bounded in coordinates on
+$|qt/L-x|\le1$. The absence of an independent $(k_0+1)$-set gives
+$\gg_{k_0} n^2$ edges in a cell of $n\ge2k_0$ hits. Since $\sum n\gg Y|\Q|$ over
+$O(Y)$ cells, Cauchy--Schwarz gives $\gg Y|\Q|^2$ edges.
+
+\pagepart{SHORT INTERVALS}{Refining the lattice while keeping the error}{lift}
+\files{TowerCRT \enspace / \enspace TowerSimultaneous \enspace / \enspace TowerEdge \enspace / \enspace TowerPotential \enspace / \enspace LocalTower}
+Write $\Gamma$ for the projected lattice and let $\Lambda_M$ be the subgroup of
+polynomial paths carrying $M^{-1}\Z$ into $\Gamma$. In \eqref{edge} we start with
+$\gamma\in\Lambda_1$. The point of the next lemma is to make the right factor
+integral on a much finer grid while keeping the left factor exactly as it was.
+
+\lead{Lifting lemma}
+There are corrections $\eta_x\in\Lambda_1$ and a single integer $M$ at each
+scale, eventually larger than $Y^A$ for every fixed $A$, such that on
+$\gg Y|\Q|^2$ original edges
+\begin{equation}\label{lifted}
+ (b_x\eta_x)(qt)=e(t)(b_y\eta_y)(pt)\gamma^*(t),
+ \qquad \gamma^*\in\Lambda_M .
+\end{equation}
+The corrections are attached to vertices. Choosing a separate correction for
+each edge would lose the common paths.
+
+\lead{One step}
+Suppose the current level is $M$. The combinatorial part finds a prime $r$
+and many configurations of the following form. The two downward comparisons
+use a common prime $s\ne r$, which may vary from one square to another.
+\begin{center}
+ \includegraphics[width=.83\linewidth]{parallel-edges.pdf}
+\end{center}
+On the left side write $b_x(st)=E(t)b_{x'}(rt)\gamma_x(t)$ for the current
+paths. The polynomial lattice version of B\'ezout gives
+$\gamma_x^{-1}=UV$ with $U\in\Lambda_{Ms}$, $V\in\Lambda_{Mr}$.
+Setting $\theta_x(st)=U(t)$ gives $\theta_x\in\Lambda_M$ and
+$\gamma_x(t)\theta_x(st)=V(t)^{-1}$. This upgrades one comparison to level $Mr$.
+
+To use the same choice at $x$ for several witnesses, compare the two routes
+around a triangle. Conjugation in the two-step group can introduce a horizontal
+character of bounded complexity. For each such character the admissible grid
+steps for \eqref{exclude}, with integrality weakened to that grid, are closed
+under greatest common divisors in the range used here. Step one is excluded,
+so a prime dividing the least admissible step divides them all. Removing these
+exceptional primes enforces consistency. The two routes around the square give
+\[
+ S(st)\in\Gamma\quad(t\in (Mr)^{-1}\Z),\qquad
+ S(t)=\theta_y(pt)^{-1}\gamma(t)\theta_x(qt).
+\]
+Here rigidity is needed because the two left errors can differ. The discrepancy
+after conjugation is a central lattice constant. Since $S\in\Lambda_M$ already,
+the coprime refinement lemma for $r,s$ gives $S\in\Lambda_{Mr}$. The new
+edge has the very same $e(t)$.
+
+\lead{Why iteration is affordable}
+Write $w=|V|/Y$ and $d=|E|/(|V||\Q|^2)$ for the current graph. Expansion
+from \exref{8} and a cut between successive layers of copied edges yield a
+lift or a restriction to fewer vertices. For $T=(\lfloor\log_2 Y\rfloor+1)^2$,
+the potential with $i$ lifts left is $(T+i)c_0 w\le T d^2$ for fixed $c_0>0$.
+A lift retains a fraction $1-1/(4T)$ of $d$ and spends one unit of $i$.
+A restriction preserves $d$ or halves $w$ while retaining at least $3d/4$.
+Both preserve the inequality. For a lift use
+$(1-1/(4T))^2(T+i)\ge T+i-1$ when $1\le i\le T$.
+
+To see why density persists, choose a small threshold $\tau$ below the initial
+density. Expansion gives $d\le Kw+\tau/4$ on every remaining graph, with
+$2K\tau\le c_0$. A step starting at $d\ge\tau$ leaves $d'\ge\tau/2$, hence
+$d'\le2Kw'$. The potential gives $(d')^2\ge c_0 w'$, so $d'\ge c_0/(2K)\ge\tau$.
+Restrictions strictly shrink the vertex set. The $T$ lifts therefore finish,
+giving $M\ge2^T$.
+
+\pagepart{SHORT INTERVALS}{Removing the rational coefficients}{remove}
+\files{CoeffWalk \enspace / \enspace CoeffRootsAll \enspace / \enspace CoeffRatio \enspace / \enspace CoeffTransport \enspace / \enspace CoeffNormalize}
+Replace $t$ by $t/M$ in \eqref{lifted} and put $W=ML$. The new right factor
+is integral at every integer, while the left error is bounded on $|qt/W-x|\le1$.
+In rational logarithmic coordinates the first fact bounds the denominators of
+the right factor's coefficients, by interpolation at consecutive integers.
+The second bounds each coefficient of order $j$ of the left error by
+$Y^{O(1)}W^{-j}$, by interpolation in $qt/W-x$.
+
+\lead{The scalar problem}
+For a nonconstant horizontal coefficient $a_x$ of order $j$ this gives,
+after clearing a fixed denominator,
+\begin{equation}\label{scalar}
+      q^j a_x-p^j a_y\in\Z+O(Y^C W^{-j}).
+\end{equation}
+We claim that on the incident vertices of a subgraph still having $\gg Y|\Q|^2$
+edges one can write $a_x=r_x+O(Y^{C'}W^{-j})$ with the denominators of $r_x$
+bounded independently of $Y$.
+
+Prune to large minimum degree and walk from a vertex, allowing reverse edges
+with the two labels swapped. Record the products of labels on the two sides and
+avoid previously used primes. For fixed ordered labels, spacing allows at most
+one next vertex. At length $k=\lceil 2\log Y/\log\lceil 2P\rceil\rceil$ the number
+of walks exceeds the number of endpoints times $(k!)^2$, since
+$\log P/\log\log Y\to\infty$. Two walks reach one endpoint with unequal ratios.
+Following one out and the other back telescopes \eqref{scalar} to
+\[
+           (A^j-B^j)a_x\in\Z+O(Y^{O(1)}W^{-j}),\qquad
+           A\ne B,\quad A,B\le Y^{O(1)} .
+\]
+This gives a rational approximation $b_x/d_x$ in lowest terms with
+$d_x\le Y^{O(1)}$. As $W$ dominates every power of $Y$, the rational parts
+satisfy \eqref{scalar} exactly modulo one. Discarding incidences with
+$q\mid d_x$ or $p\mid d_y$ costs $o(Y|\Q|^2)$ edges. On each remaining edge
+$d_x=d_y=d$, both labels are units modulo $d$, and
+$q^j b_x\equiv p^j b_y\pmod d$.
+
+\lead{Why a linear estimate suffices}
+For any fixed large $n$, every sufficiently large $d$ has a divisor $e$
+for which the group of $j$th roots of unity in $(\Z/e\Z)^\times$ has size
+at most $C_{j,n}$ and at most $\varphi(e)/n$. Take a large prime factor if
+possible. Otherwise use a prime power just exceeding $(2n)^j$. In either case
+there are $n$ small units with distinct $j$th powers.
+
+Within a denominator class $V$, group the numerators by cosets of the $j$th
+powers modulo $e$. In each coset choose $c$ and write $b_x\equiv c u_x^j$
+for units $u_x$. An edge forces both numerators into the same coset. Hence
+$q u_x\equiv p\zeta u_y\bmod e$ for a $j$th root of unity $\zeta$.
+Pilatte's linear estimate \exref{8} bounds the count for fixed $\zeta$ by
+\[
+ \ll \frac{|V|^2|\Q|^2}{Y\varphi(e)}+P^{2-\sigma}|V|,\qquad \sigma>0 .
+\]
+Sum first over roots and then over denominator classes. The first bound on
+the number of roots controls the error, the second makes the main term small.
+This proves the claim.
+
+\lead{Passing to the center}
+In the two-step product law let $B$ be the bilinear term. Right multiplication
+by $(-r,0)$ takes $(a,z)$ to $(a-r,z-B(a,r))$. For $r_q=r_x(qt)$ and
+$r_p=r_y(pt)$ the edge's right factor $(g,f)$ becomes
+\[
+              g'=g-r_q+r_p,\qquad f'=f+B(r_p,g')-B(g,r_q).
+\]
+The positive-degree coefficients of $g'$ are small with bounded denominators,
+hence zero. For $f'$ only the denominators need to be bounded. The remaining
+cross terms involve the corrected horizontal paths and the left error, whose
+coefficients have the required size. Repeating the scalar argument centrally
+leaves a constant rational right factor on every retained edge.
+
+\pagepart{SHORT INTERVALS}{Why many paths share a velocity}{velocity}
+\files{TileLog \enspace / \enspace TileAdjoint \enspace / \enspace SpectrumMix \enspace / \enspace ColorMass \enspace / \enspace CollisionMesh}
+Write $\widetilde b_x$ for a corrected path from \S\ref{remove}. Its coordinate
+polynomials in the variable $t/W$ have coefficients of size $Y^{O(1)}$, after
+reducing the constant terms as well. The remaining right corrections are
+constant in time. We can therefore differentiate the edge identities.
+
+\lead{A change of clock}
+Pass from dilations to translations by setting
+\[
+ s_x=Y\log(x/Y),\quad I_x=[s_x-1/5,s_x+1/5],\quad
+ h_x(t)=\widetilde b_x(Wx e^{t/Y})\quad (t\in\R).
+\]
+The intervals $I_x$ are disjoint by separation. An edge from $x$ to $y$ identifies
+times $t,t'$ by
+\[
+ s_y+t'=s_x+t+u_{pq},\qquad u_{pq}=Y\log(p/q).
+\]
+Indeed $Wy e^{t'/Y}=(p/q)Wx e^{t/Y}$. The bound $|px-qy|\le P/10$
+ensures an overlap of length $\gg1$. On it $h_x(t)=E(t)h_y(t')\gamma_{xy}$
+with $E,E'$ bounded in coordinates. The derivative bound follows by polynomial
+interpolation on the enlarged window of \eqref{edge}.
+
+\lead{What to record}
+Let $a$ denote the horizontal coordinates of $h_x$, and $z$ one central
+coordinate with product term $\tfrac12[a,b]$, where $[a,b]=a^\top J b$ for a
+fixed skew integral matrix $J$. In the abelian case omit the central coordinate.
+Divide each $I_x$ into sufficiently small cells of width comparable to
+$Y^{-D}$, for a fixed large $D$. Choose an integer vector $\ell$ on each cell
+so $a+\ell$ is bounded at the left endpoint. Record the integer parts of
+\begin{equation}\label{color}
+                  d=a',\qquad z'-\tfrac12[a,d]-[\ell,d].
+\end{equation}
+Call this pair the color. The coefficient bounds keep $a+\ell$ bounded and the
+two recorded quantities within $O(1)$ of their color throughout the cell.
+
+On an overlap the horizontal part of $\gamma_{xy}$ plus $\ell_x-\ell_y$ is
+bounded and has bounded denominator. Hence it takes only finitely many values.
+Differentiating the group law in \eqref{color} leaves just a linear shear by this
+vector, up to bounded error. Each color can therefore meet only a bounded number
+of other colors, in either direction.
+
+\lead{Counting overlaps}
+For color $v$ let $A_v$ be its union of cells, $m_v=|A_v|/Y$ with length denoted
+by $|\cdot|$, and write $v\sim w$ for compatible colors. Averaging over primes gives
+\[
+  1\ll\sum_{v\sim w}\E_{p,q\in\Q}
+       \frac{|A_v\cap(A_w-u_{pq})|}{Y}
+   \ll\sum_{v\sim w}m_vm_w+o(1)\ll\max_v m_v+o(1).
+\]
+For the lower bound, count each retained edge on its overlap. For fixed $p,q$
+the intervals at either end are disjoint across distinct edges. The last bound
+uses bounded degree and $\sum_v m_v\ll1$.
+
+\lead{The middle inequality}
+Project onto the circle of circumference $32Y$, which can only increase overlaps.
+The average translation by $u_{pq}$ has Fourier multiplier
+\[
+ \left|\E_{p\in\Q} p^{i\pi j/16}\right|^2
+ \ll (1+|j|)^{-2}+o(1)
+\]
+uniformly up to any fixed power of $Y$. Indeed \eqref{Perron} and partial summation
+give this bound since $P$ dominates every fixed power of $\log Y$. The summable
+term contributes $O(m_vm_w)$ by the trivial Fourier coefficient bound. Parseval
+and Cauchy--Schwarz bound the error by $o(1)\sqrt{m_vm_w}$, summable over the
+bounded number of neighbors per color. The omitted tail is negligible even after
+summation. Each interval contributes $O(1/|j|)$ at nonzero frequency and the
+total number of cells is polynomial in $Y$, so take the cutoff power large enough.
+
+Thus one color occupies length $>\tau$ on each of $\gg Y$ windows for a fixed
+$\tau>0$. Write $w$ for its horizontal velocity. It may depend on the scale,
+but it is common to all these windows.
+
+\pagepart{SHORT INTERVALS}{The obstruction in the central coordinate}{central}
+\files{CollisionInterpolation \enspace / \enspace CentralForm \enspace / \enspace DriftLabels \enspace / \enspace TileOriginal \enspace / \enspace TileRealize}
+On the occupied cells, $a'-w$ is bounded. Its entries are fixed-degree polynomials
+in $Y(e^{t/Y}-1)$, a variable with derivative comparable to one on fixed intervals.
+The occupied length $>\tau$ supplies well-separated interpolation points. Hence
+on every fixed interval
+\begin{equation}\label{speed}
+                 a(t)=wt+A(t),\qquad \Lip(A)\ll1 .
+\end{equation}
+In a nonabelian group the central coordinate constrains the direction of $w$.
+
+\lead{A slow integer character}
+Take $J\ne0$ in \eqref{color} and let $c$ be the central part of the common color.
+Put $P(t)=z'(t)+\tfrac12[a(t),a'(t)]-c$ and $T=\norm{Jw}_\infty$.
+On a cell with offset $\ell$, rearranging \eqref{color} gives
+\[
+ P(t)=[a(t)+\ell,w]+O(1).
+\]
+If $T$ is bounded, a nonzero row of $J$ already gives a bounded nonzero integer
+vector $m$ with $|m\cdot w|\ll1$. Otherwise put $u=Jw/T$ and $B=P/T$.
+On the occupied cells $B$ is bounded, so interpolation gives $\Lip(B)\ll1$
+on $[-1,1]$.
+
+Choose $0<\eps<\tau/24$. Simultaneous approximation gives an integer $q\ge1$
+and $m\in\Z^{\dim a}\setminus\{0\}$, both bounded in terms of the fixed data
+and $\eps$, with $\norm{m-qu}_\infty$ as small as required. Indeed pigeonhole
+$j u\bmod1$ in equal boxes and use $\norm u_\infty=1$. First fix the box size,
+then take $T$ large enough. On every occupied cell,
+\[
+  |m\cdot a(t)-qB(t)+m\cdot\ell|
+  \le |(m-qu)\cdot(a(t)+\ell)|+O(q/T)\le\eps .
+\]
+Thus $f(t)=m\cdot a(t)-qB(t)$ stays within $\eps$ of a cellwise constant
+integer. By \eqref{speed}, $f(t)=Ut+g(t)$ with $U=m\cdot w$ and $\Lip(g)\le C$.
+If $|U|>\max(1,2C)$, at most $6|U|$ integers occur on $[-1,1]$,
+and points with one label span at most $4\eps/|U|$. Their total length is at
+most $24\eps<\tau$, a contradiction.
+
+We have bounded $m\cdot w$ using just one window. The same $m$ works throughout
+the selected family, and is fixed along a subsequence. Hence $m\cdot a$ has
+bounded oscillation on $[-2,2]$. For $|n-Lx|\le L$, the time $t=Y\log(n/(Lx))$
+satisfies $|t|\le2$ and $Wx e^{t/Y}=Mn$. In the original parameter the lattice
+and rational corrections are polynomial and integral on $\Z$ after multiplication
+by a fixed denominator $b_0$. Removing an integer constant from the part of
+bounded oscillation gives \eqref{exclude} for the nonzero character $b_0m$.
+
+\lead{What remains in the abelian case}
+Here \eqref{speed} still holds. In the original integer variable the local time is
+$t=Y\log n+c_x$. Up to a periodic correction of bounded period, a Fourier mode
+$\nu$ of the torus observable therefore has the common twist
+$n^{i v}$, $v=2\pi Y\,\nu\cdot w$, times a factor of bounded variation on each
+window. The coefficient bounds give $|v|\le X^{O(1)}$.
+
+Approximate $F$ uniformly within $\eta/2$ by a finite trigonometric polynomial.
+Split the periodic factors into fixed residue classes. Each term is now
+$a(n)=\la(n)\one_{n\equiv r\bmod q}n^{iv}$ times a weight whose endpoint
+size plus total variation is at most a fixed $C$. For $h=\lfloor H/K\rfloor$,
+summation by parts and averaging shifts bound its window sum in modulus by
+\[
+ C\left(\frac1h\sum_{j=0}^{H-1}
+       \left|\sum_{u+j<n\le u+j+h}a(n)\right|+2h\right).
+\]
+Indeed shifting any prefix by less than $h$ costs at most $2h$ terms.
+Choose $K$ large and fixed to absorb the boundary errors in \eqref{hit}. The
+$\gg Y$ windows are disjoint, so summing the remaining terms contradicts
+\eqref{twisted} on two dyadic ranges at length $h$.
+
+\pagepart{SHORT INTERVALS}{Cancellation for a shared twist}{twist}
+\files{PrefixBridge \enspace / \enspace MellinBridge \enspace / \enspace RelativeEnergy \enspace / \enspace DyadicMean \enspace / \enspace TwistMean}
+The distinction between one frequency per scale and one per window is decisive.
+For each fixed modulus $q$, residue $r$ and exponent $D$, the estimate we use is
+\begin{equation}\label{twisted}
+ \sup_{|v|\le X^D}\ \frac{1}{XH}
+ \sum_{X\le x<2X}\left|\sum_{\substack{x<n\le x+H\\n\equiv r\pmod q}}
+                  \la(n)n^{iv}\right|=o(1)
+\end{equation}
+in the range of \eqref{short}. The supremum is \emph{outside} the sum over $x$.
+Taking real and imaginary parts gives the equivalent real formulation.
+
+\lead{The prime and long sums}
+For a fixed Dirichlet character $\chi$, the external GRH and Perron inputs
+\exref{1--2} supply, uniformly in $v$,
+\begin{equation}\label{Perron}
+ \sum_{n<y}\Lambda(n)\chi(n)n^{iv}
+ =\one_{\chi\ {\rm principal}}\frac{y^{1+iv}}{1+iv}
+ +O_\chi\!\left(y^{3/4}\log^3(y(2+|v|))\right).
+\end{equation}
+Here $\Lambda$ is the von Mangoldt function. Put $g(n)=\chi(n)n^{iv}$,
+$f=\la g$. For every fixed $\eps>0$ choose a bounded $b=b(v)$ with
+$\left|\sum_{n\le y}(\Lambda(n)f(n)+b g(n))\right|\le\eps y$ for all
+sufficiently large $y\ge\log^{32}(2+|v|)$. Indeed $f=-g$ on primes.
+At large $|v|$ take $b=0$ in view of \eqref{Perron}. For bounded $|v|$
+use periodicity and partial summation, taking $b=q/\varphi(q)$ in the principal
+case and zero otherwise.
+
+For Dirichlet convolution we have
+\[
+             f*(\Lambda f)= f\log,\qquad
+             (f*g)(n)=\one_{n\text{ a square}}g(n).
+\]
+Convolve the preceding estimate with $f$, separating inner sums of length
+below $(\log Z)^{64}$. These cost $O(Z(1+\log\log Z)^2)$ by absolute values.
+For $|v|\le Z^D$ the rest cost at most $\eps Z(1+\log Z)$.
+Replacing $\log n$ by $\log Z$ costs $O(Z)$, so
+$\sum_{n\le Z}f(n)=o(Z)$ uniformly on this frequency range.
+
+\lead{From long sums to short sums}
+Insert prime divisors as in \S\ref{graph}, now in bands $\mathcal Q$ of scale
+$J$ between small fixed powers of $H$ and $H^{1/4}$.
+For $h_x=\lfloor uxH/X\rfloor$ and fixed $0\le u\le1$, the mean square to bound is
+\[
+ \sum_{X\le x<2X}
+ \left|\sum_{p\in\mathcal Q} f(p)
+        \sum_{x<pm\le x+h_x}f(m)\right|^2
+ =o\!\left(X(H\mu_{\mathcal Q})^2\right),\qquad
+ \mu_{\mathcal Q}=\sum_{p\in\mathcal Q}1/p.
+\]
+On $\R/32\Z$ test $s-\log(pm/X)$ against the arc $[-\log(1+uH/X),0]$.
+For $e^sX\in[x+1/4,x+1/2]$ this changes at most one $m$ per prime.
+These disjoint cells of length $\asymp1/X$ allow integration. Parseval separates
+the prime and long factors at $v-\pi j/16$. For $|j|\le X^3$, \eqref{Perron} bounds the prime
+factor by $O(J\mu_{\mathcal Q})$ times a decaying part $(1+|v-\pi j/16|)^{-1}$
+and a uniformly small error. The long sum saves on the decaying part. For the
+error, a second Parseval estimate counts overlapping intervals, with $O(H/J)$
+possible neighbors. Fourier decay of the interval indicator controls the tail.
+A fixed fine grid of $u$ recovers additive lengths. Character orthogonality,
+after removing the common divisor of $r$ and $q$, yields \eqref{twisted}.
+
+\lead{Conclusion}
+Estimate \eqref{twisted} starts the dimension induction and excludes the common
+twists of \S\ref{central}. Every nonabelian $G$ has nonabelian quotient $G/G_3$,
+since $G_2=G_3$ would force $G_2$ to be trivial by nilpotence. This exhausts
+the cases and proves \eqref{short}. Section \ref{return} now gives $m\le1/k$, whereas
+a missing word gave $km\ge7/4$. This contradiction proves the theorem. \hfill$\square$
+
+\pagepart{SOURCES AND VERIFICATION}{External inputs and the formal statement}{inputs}
+\files{Literature \enspace / \enspace GeometryLiterature \enspace / \enspace TowerLiterature \enspace / \enspace AuditLiterature}
+The core theorem \code{Liouville.disjunctive\_of\_literature} takes ten mathematical
+hypotheses. The application uses eleven external declarations, since one GRH
+premise supplies two implications. The following list states their roles. The
+exact types and the changes of presentation are recorded in \code{LITERATURE.md}
+and \code{literature-audit.txt} in the accompanying project. The papers cited
+below provide the source results. Several entries include additional coordinate
+and normalization arguments that have not been checked in Lean.
+
+\newcommand{\source}[2]{\par\hangindent=2.35em\hangafter=1\noindent
+\makebox[2.35em][l]{\color{sea}\bfseries[#1]}#2\par}
+\begingroup
+\fontsize{10.15}{12.35}\selectfont
+\setlength\parskip{6.4pt}
+\source{1}{\textbf{Dirichlet GRH.} Nonvanishing in $\Re s>1/2$ for all positive moduli,
+including imprimitive characters, away from the principal pole. See
+\href{https://math.mit.edu/~drew/grh/}{A.~Sutherland, verification record, statement 3}.
+Lean uses the declaration \code{levent} without linking the external proof.}
+\source{2}{\textbf{Twisted explicit formula.} The implication from [1] to \eqref{Perron}
+in the fixed-modulus convention. For the contour tools see H.~Davenport,
+\doi{10.1007/978-1-4757-5927-3}{\emph{Multiplicative Number Theory}}, Chapters 16, 17
+and 19. One may use a half-integer cutoff and height $y^2+|v|+2$.}
+\source{3}{\textbf{Odd logarithmic Chowla.} T.~Tao and J.~Ter\"av\"ainen,
+\arx{1708.02610}{\emph{The structure of logarithmically averaged correlations of
+multiplicative functions, with applications to the Chowla and Elliott conjectures}},
+Corollary 1.8. See also Corollary 7.2 for four signs.}
+\source{4}{\textbf{Prime uniformity.} T.~Tao and J.~Ter\"av\"ainen,
+\arx{2107.02158}{\emph{Quantitative bounds for Gowers uniformity of the M\"obius and
+von Mangoldt functions}}, Theorem 1.4. Fix the accuracy before choosing the primorial.}
+\source{5}{\textbf{Indicator inverse theorem.} B.~Green and T.~Tao,
+\arx{1002.2028}{\emph{An arithmetic regularity lemma, an associated counting lemma, and
+applications}}, Definition 2.2 and Corollary 2.3. One indicator admits a sequence
+of approximations at all integer accuracies.}
+\source{6}{\textbf{Direct and inverse estimates.} B.~Green, T.~Tao and T.~Ziegler,
+\arx{1009.3998}{\emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm}},
+Theorem 1.3 and Appendix C, and B.~Green and T.~Tao,
+\arx{math/0606088}{\emph{Linear equations in primes}}, Proposition 11.2.
+Includes a nested family of product manifolds, shifts and a circle factor.}
+\source{7}{\textbf{Equidistribution on equal-sided boxes.} B.~Green and T.~Tao,
+\arx{0709.3562}{\emph{The quantitative behaviour of polynomial orbits on nilmanifolds}},
+Theorem 8.6 with the \arx{1311.6170}{erratum, \S3}. Includes its use on rational
+kernels with bounded translates of the test.}
+\source{8}{\textbf{Linear congruence estimate under [1].} C.~Pilatte,
+\arx{2604.26564}{\emph{Improved bounds for the Fourier uniformity conjecture}},
+Lemma A.1. The application uses two label maps and half-open prime bands.}
+\source{9}{\textbf{Class-two coordinates.} Mal'cev and Baker--Campbell--Hausdorff
+coordinates on $G/G_3$, including the polynomial lattice membership test.
+See [7], Appendix A, and [11], Appendix B.}
+\source{10}{\textbf{Horizontal factorization.} The one-character argument of [7],
+proof of Proposition 9.2, with periodic right translates as in [11], proof of
+Proposition 4.4. The imported form approximates a path by finitely many
+lower-dimensional pieces.}
+\source{11}{\textbf{Local large sieve.} K.~Matom\"aki, M.~Radziwi\l\l, T.~Tao,
+J.~Ter\"av\"ainen and T.~Ziegler,
+\arx{2007.15644v3}{\emph{Higher uniformity of bounded multiplicative functions in
+short intervals on average}}, Definition 4.9 and Propositions 4.10--4.11.
+The common-window form uses an arbitrary bounded weight and lower-dimensional
+alternatives. The historical pattern bound is Theorem 1.9.}
+\endgroup
+\bigskip
+\ruleline
+\medskip
+\centerline{\code{Liouville.Literature.disjunctive : Liouville.Disjunctive Liouville.number}}
+\smallskip
+{\small Run \code{bash verify.sh} in the Lean project to check this statement and the
+list of premises. The audit verifies the deduction. Matching the precise forms
+of the premises to the cited results requires independent mathematical review.\par}
+\end{document}

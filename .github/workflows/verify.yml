@@ -1,0 +1,60 @@
+name: Verify Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and audit the proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 155
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the proof
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Elan and the pinned Lean toolchain
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Fetch the pinned Mathlib revision and required cache
+        run: |
+          mkdir -p .lake/packages
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git .lake/packages/mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)"
+          if ! bash scripts/cache.sh; then
+            echo "::warning::The Mathlib cache was unavailable. Lake will compile any missing dependencies."
+          fi
+
+      - name: Build the formalization and run both axiom audits
+        run: |
+          set -euo pipefail
+          bash verify.sh | tee "$RUNNER_TEMP/verification.txt"
+          {
+            echo '### Verified the conditional deduction'
+            echo
+            echo '~~~text'
+            grep -E '^(Checked [0-9]+ project declarations|Liouville.Literature.disjunctive :|The endpoint has exactly)' "$RUNNER_TEMP/verification.txt"
+            echo '~~~'
+            echo
+            echo 'The eleven external statements, including Dirichlet GRH, are assumed. See LITERATURE.md for their scope.'
+          } >> "$GITHUB_STEP_SUMMARY"

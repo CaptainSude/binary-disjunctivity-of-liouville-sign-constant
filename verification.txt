@@ -1,0 +1,1029 @@
+Build completed successfully (4178 jobs).
+Checked 13213 project declarations including generated names. Axiom union [propext, Classical.choice, Quot.sound]
+'Liouville.disjunctive_of_malcev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Tower.dense_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liouville.disjunctive_of_malcev (odd : Liouville.OddInput) (h : Liouville.Prefix.FormulaInput)
+  (dense : ∀ k ≥ 4, Liouville.DenseInput k) (inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k)
+  (geometry : Liouville.LatticeSieveCatalogs (Liouville.ChartClass Liouville.Malcev)) :
+  Liouville.Disjunctive Liouville.number
+Liouville.Tower.dense_tower {G : Type} [Group G] {Γ : Subgroup G} {V I : Type} {P : Subgroup (ℝ → G)} {ξ τ Y W K c : ℝ}
+  {L T : ℕ} {D : Liouville.Tower.Network V I G} (H : Liouville.Tower.System P Γ)
+  (edges : ∀ i ∈ D.edges, Liouville.Tower.Edge P Γ 1 (D.p i) (D.q i) (D.left i) (D.path (D.src i)) (D.path (D.dst i)))
+  (hy : 0 < Y) (hw : 0 < W) (hl : 0 < L) (ht : 0 < T) (hk : 0 < K) (hc : 0 < c) (hτ : 0 < τ) (he : 0 ≤ ξ)
+  (hs : 4 * ↑T * ξ ≤ 1) (hm : 2 * K * τ ≤ c) (hd : τ ≤ D.full.density W)
+  (hi : 2 * c * D.full.mass Y ≤ D.full.density W ^ 2)
+  (expansion : ∀ (A : Liouville.Tower.Part D), A.density W ≤ K * A.mass Y + τ / 4)
+  (step : ∀ (X : Liouville.Tower.State D P Γ), τ ≤ X.A.density W → Liouville.Tower.Alternative X L ξ W) :
+  ∃ M η E,
+    L ^ T ≤ M ∧
+      E ⊆ D.edges ∧
+        τ ^ 2 / (2 * K) * Y * W ≤ ↑E.card ∧
+          (∀ (v : V), η v ∈ Liouville.Tower.valid P Γ 1) ∧
+            ∀ i ∈ E,
+              Liouville.Tower.Edge P Γ M (D.p i) (D.q i) (D.left i) (D.path (D.src i) * η (D.src i))
+                (D.path (D.dst i) * η (D.dst i))
+'Liouville.Tower.Scenario.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Tower.Series.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Tower.Priming.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.NilCatalog.disjunctive_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liouville.Tower.Scenario.lift {G : Type} [Group G] {Γ : Subgroup G} {I : Type} {P : Subgroup (ℝ → G)}
+  {D : Liouville.Tower.Network ℝ I G} (B : Liouville.Tower.Scenario D P Γ) : Nonempty B.Output
+Liouville.NilCatalog.disjunctive_of_transfer (odd : Liouville.OddInput) (h : Liouville.Prefix.FormulaInput)
+  (dense : ∀ k ≥ 4, Liouville.DenseInput k) (inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k)
+  (hc : Liouville.NilCatalog.LiteratureInput) (hl : Liouville.NilCatalog.LeibmanInput)
+  (geometry : Liouville.NilCatalog.Transfer) : Liouville.Disjunctive Liouville.number
+'Liouville.Tower.Model.Sequence.local_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.NilCatalog.disjunctive_of_configurations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liouville.Tower.Model.Sequence.local_tower {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {M : Liouville.Tower.Model P Γ} (A : M.Sequence I) (pnt : Liouville.Residues.Cyclic.PrimeAsymptotics)
+  (hp : Liouville.Tower.ExpansionInput) : ∃ M₀ η E, A.Lifted M₀ η E
+Liouville.NilCatalog.disjunctive_of_configurations (odd : Liouville.OddInput) (h : Liouville.Prefix.FormulaInput)
+  (dense : ∀ k ≥ 4, Liouville.DenseInput k) (inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k)
+  (hc : Liouville.NilCatalog.LiteratureInput) (hl : Liouville.NilCatalog.LeibmanInput)
+  (expansion : Liouville.Tower.ExpansionInput) (geometry : Liouville.NilCatalog.Geometry) :
+  Liouville.Disjunctive Liouville.number
+'Liouville.Coeff.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Coeff.Coupled.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Coeff.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.NilCatalog.disjunctive_of_reduced_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liouville.Coeff.removal {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)} {M : Liouville.Tower.Model P Γ}
+  {A : M.Sequence I} {E : ℕ → Finset I} {R : ℕ → ℕ} {b B j : ℕ} {δ : ℝ} {a : ℕ → ℝ → ℝ}
+  (pnt : Liouville.Residues.Cyclic.PrimeAsymptotics) (hp : Liouville.Coeff.LinearInput)
+  (hE : Liouville.Coeff.Many A E δ) (hR : Liouville.Coeff.Huge A.Y R) (hb : 0 < b) (hj : 0 < j)
+  (h : Liouville.Coeff.Relation A E R b B j a) :
+  ∃ U d r,
+    Liouville.Coeff.Many A U (δ / 2) ∧
+      (∀ᶠ (i : ℕ) in Filter.atTop, U i ⊆ E i) ∧ 0 < d ∧ Liouville.Coeff.Removed A U R j d a r
+Liouville.Coeff.normalize {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)} {M : Liouville.Tower.Model P Γ}
+  (pnt : Liouville.Residues.Cyclic.PrimeAsymptotics) (hp : Liouville.Coeff.LinearInput) (A : M.Sequence I)
+  (C : Liouville.Coeff.Chart M) : Nonempty (Liouville.Coeff.Normalized A C)
+Liouville.NilCatalog.disjunctive_of_reduced_geometry (odd : Liouville.OddInput) (h : Liouville.Prefix.FormulaInput)
+  (dense : ∀ k ≥ 4, Liouville.DenseInput k) (inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k)
+  (hc : Liouville.NilCatalog.LiteratureInput) (hl : Liouville.NilCatalog.LeibmanInput)
+  (hp : Liouville.Coeff.LinearInput) (geometry : Liouville.NilCatalog.ReducedGeometry) :
+  Liouville.Disjunctive Liouville.number
+'Liouville.Tile.Scene.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Tile.TorusData.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Tile.nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.NilCatalog.Initial.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.NilCatalog.disjunctive_of_initial_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liouville.NilCatalog.Initial.realize {U : Liouville.Sliding.Scales} {φ : ℕ → ℕ} (h : Liouville.NilCatalog.Initial U φ)
+  (ht : Filter.Tendsto φ Filter.atTop Filter.atTop) (pnt : Liouville.Residues.Cyclic.PrimeAsymptotics) :
+  Liouville.NilCatalog.AfterReduction U φ
+Liouville.NilCatalog.disjunctive_of_initial_geometry (odd : Liouville.OddInput) (h : Liouville.Prefix.FormulaInput)
+  (dense : ∀ k ≥ 4, Liouville.DenseInput k) (inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k)
+  (hc : Liouville.NilCatalog.LiteratureInput) (hl : Liouville.NilCatalog.LeibmanInput)
+  (hp : Liouville.Coeff.LinearInput) (geometry : Liouville.NilCatalog.InitialGeometry) :
+  Liouville.Disjunctive Liouville.number
+'Liouville.Launch.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Launch.Scheme.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Launch.initial_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.disjunctive_of_literature' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liouville.Launch.initial_geometry (pnt : Liouville.Residues.Cyclic.PrimeAsymptotics) (cs : Liouville.Launch.ChartInput)
+  (fac : Liouville.Launch.FactorInput) (sv : Liouville.Launch.SieveInput) : Liouville.NilCatalog.InitialGeometry
+Liouville.disjunctive_of_literature (odd : Liouville.OddInput) (h : Liouville.Prefix.FormulaInput)
+  (dense : ∀ k ≥ 4, Liouville.DenseInput k) (inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k)
+  (hc : Liouville.NilCatalog.LiteratureInput) (hl : Liouville.NilCatalog.LeibmanInput)
+  (hp : Liouville.Coeff.LinearInput) (cs : Liouville.Launch.ChartInput) (fac : Liouville.Launch.FactorInput)
+  (sv : Liouville.Launch.SieveInput) : Liouville.Disjunctive Liouville.number
+def Liouville.Literature.GRH : Prop :=
+∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  1 / 2 < s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s ≠ 0
+axiom Liouville.Literature.levent : Liouville.Literature.GRH
+axiom Liouville.Literature.twisted_perron : Liouville.Literature.GRH → Liouville.Prefix.FormulaInput
+axiom Liouville.Literature.odd_chowla : Liouville.OddInput
+axiom Liouville.Literature.cramer_uniformity : ∀ k ≥ 4, Liouville.DenseInput k
+axiom Liouville.Literature.indicator_inverse : ∀ k ≥ 4, Liouville.IndicatorInverse k
+'Liouville.disjunctive_of_malcev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liouville.Literature.twisted_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.levent,
+ Liouville.Literature.twisted_perron]
+'Liouville.Literature.disjunctive_of_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.disjunctive_of_geometry
+  (geometry : Liouville.LatticeSieveCatalogs (Liouville.ChartClass Liouville.Malcev)) :
+  Liouville.Disjunctive Liouville.number
+def Liouville.LatticeSieveCatalogs : (Liouville.OrbitClass → Prop) → Prop :=
+fun admit =>
+  ∀ (O : Liouville.OrbitClass),
+    admit O →
+      ∀ (j : ℕ),
+        ∃ D d,
+          Liouville.Interval.Compatible D (O.tables j) d ∧
+            Liouville.Interval.AmbientLaw D d ∧
+              Liouville.Interval.AmbientLaw D 0 ∧
+                ∀ (c : ℕ), ∃ level, Liouville.LatticeSieveInduction level ∧ Liouville.ChartCover level (D.O c)
+def Liouville.LatticeSieveStep : Set Liouville.Fit.Row → Prop :=
+fun F =>
+  (∀ f ∈ F, ∀ (i : ℕ), |f i| ≤ 1) ∧
+    ∀ (A : Liouville.Sliding.Scales) (η δ : ℝ),
+      0 < η →
+        0 < δ →
+          ∃ bad,
+            (∀ (j : ℕ), Liouville.Sliding.Rare A (bad j)) ∧
+              ∀ (φ : ℕ → ℕ) (S : ℕ → Finset ℕ),
+                Filter.Tendsto φ Filter.atTop Filter.atTop →
+                  (∀ (n : ℕ), Liouville.Sliding.Many A F η δ (φ n) (S n)) →
+                    (∀ (n x : ℕ), x ∈ S n → ∀ j ≤ n, ¬bad j (φ n) x) →
+                      Liouville.Sieve.WholeSeeded F A φ S η →
+                        Liouville.Spectrum.Ready F A φ S η →
+                          ∃ G,
+                            Liouville.LocalSieve.LatticeSieve G ∧
+                              (Liouville.Collision.Nonabelian G ∨ ∃ b n K D, Liouville.Abelian.Realization D A φ)
+axiom Liouville.Literature.nilsequence_estimates : Liouville.NilCatalog.LiteratureInput
+def Liouville.NilCatalog.LiteratureInput : Prop :=
+∀ (A : Liouville.OrbitCharts),
+  Liouville.Malcev A →
+    ∀ (K : ℝ), 0 ≤ K → ∃ D k c, 2 ≤ k ∧ A.family K ⊆ D.rows c ∧ D.Segments ∧ D.Shifts ∧ D.DualInput k ∧ D.UnitInverse k
+def Liouville.NilCatalog.Family.DualInput : Liouville.NilCatalog.Family → ℕ → Prop :=
+fun D k =>
+  ∀ (d : ℕ) (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        0 ≤ C ∧
+          ∀ (L : ℕ),
+            ∀ a ∈ D.rows d,
+              ∃ b,
+                (∀ t < L, |a t - b t| ≤ ε) ∧
+                  ∀ (f : Fin L → ℝ), |Liouville.Interval.corr f b| ≤ C * Liouville.Interval.gauge k f
+def Liouville.NilCatalog.Family.UnitInverse : Liouville.NilCatalog.Family → ℕ → Prop :=
+fun D k =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ c ρ,
+        0 < ρ ∧
+          ∀ᶠ (L : ℕ) in Filter.atTop,
+            ∀ (f : Fin L → ℝ),
+              (∀ (t : Fin L), |f t| ≤ 1) →
+                δ < Liouville.Interval.gauge k f ^ 2 ^ k → ∃ g ∈ D.rows c, ρ ≤ |Liouville.Interval.corr f g|
+axiom Liouville.Literature.equal_box_leibman : Liouville.NilCatalog.LeibmanInput
+def Liouville.NilCatalog.LeibmanInput : Prop :=
+∀ (A : Liouville.OrbitCharts),
+  Liouville.Malcev A → ∀ (K : ℝ), 0 ≤ K → ∀ (d : ℕ), Liouville.NilCatalog.LeibmanModel A K d
+def Liouville.NilCatalog.LeibmanModel : Liouville.OrbitCharts → ℝ → ℕ → Prop :=
+fun A K d =>
+  ∃ G x x_1,
+    ∃ (_ : ContinuousMul G),
+      ∃ S P,
+        A.family K ⊆ P.rows ∧
+          ∃ E x_3 x_4,
+            ∃ (_ : FiniteDimensional ℝ E),
+              ∃ logCoord,
+                Liouville.Subgrid.BaseLayers (P.power (Liouville.Interval.Vertex d)) logCoord ∧
+                  Liouville.Subgrid.LocalLeibman (P.power (Liouville.Interval.Vertex d)) logCoord
+'Liouville.Literature.disjunctive_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.equal_box_leibman,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.nilsequence_estimates,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.twisted_perron]
+'Liouville.Literature.disjunctive_of_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.equal_box_leibman,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.nilsequence_estimates,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.disjunctive_of_transfer (geometry : Liouville.NilCatalog.Transfer) :
+  Liouville.Disjunctive Liouville.number
+def Liouville.NilCatalog.Transfer : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B) (K : ℝ),
+  0 ≤ K →
+    ∀ (f : B.Y → ℝ),
+      Liouville.Observable K f →
+        0 < m.dim →
+          ∀ (q : ℕ),
+            0 < q →
+              Liouville.NilCatalog.Lower m.dim →
+                ∀ (A : Liouville.Sliding.Scales) (η δ : ℝ),
+                  0 < η →
+                    0 < δ →
+                      ∃ T,
+                        ∀ (φ : ℕ → ℕ) (S : ℕ → Finset ℕ),
+                          Filter.Tendsto φ Filter.atTop Filter.atTop →
+                            (∀ (n : ℕ), Liouville.Sliding.Many A (Liouville.NilCatalog.masked B f q) η δ (φ n) (S n)) →
+                              Liouville.NilCatalog.Clean T A φ S →
+                                Liouville.Spectrum.Ready (Liouville.NilCatalog.masked B f q) A φ S η →
+                                  Liouville.NilCatalog.Passage A φ
+def Liouville.NilCatalog.Passage : Liouville.Sliding.Scales → (ℕ → ℕ) → Prop :=
+fun U φ => ∃ G I x P Γ A, ∀ (Z : A.Result), A.Fine Z → A.Realized Z U φ
+structure Liouville.Tower.Series {G : Type} [Group G] (I : Type) (P : Subgroup (ℝ → G)) (Γ : Subgroup G) : Type
+number of parameters: 5
+fields:
+  Liouville.Tower.Series.D : ℕ → Liouville.Tower.Network ℝ I G
+  Liouville.Tower.Series.input : (i : ℕ) → Liouville.Tower.Scenario (self.D i) P Γ
+  Liouville.Tower.Series.unique : ∀ (i : ℕ),
+      ∀ e ∈ (self.D i).edges,
+        ∀ f ∈ (self.D i).edges,
+          (self.D i).src e = (self.D i).src f →
+            (self.D i).dst e = (self.D i).dst f →
+              (self.D i).p e = (self.D i).p f → (self.D i).q e = (self.D i).q f → e = f
+  Liouville.Tower.Series.density : ∃ δ,
+      0 < δ ∧ ∀ᶠ (i : ℕ) in Filter.atTop, δ ≤ (self.input i).τ ^ 2 / (2 * (self.input i).K)
+  Liouville.Tower.Series.grows : Filter.Tendsto (fun i => ↑(self.input i).Y) Filter.atTop Filter.atTop
+  Liouville.Tower.Series.bands : Liouville.Spectrum.Bands (fun i => ↑(self.input i).Y) (fun i => (self.input i).p)
+      fun i => (self.input i).Pr
+  Liouville.Tower.Series.length : ∀ (s : ℕ),
+      ∀ᶠ (i : ℕ) in Filter.atTop, (self.input i).Y ^ s ≤ (self.input i).L ^ (self.input i).T
+constructor:
+  Liouville.Tower.Series.mk {G : Type} [Group G] {I : Type} {P : Subgroup (ℝ → G)} {Γ : Subgroup G}
+    (D : ℕ → Liouville.Tower.Network ℝ I G) (input : (i : ℕ) → Liouville.Tower.Scenario (D i) P Γ)
+    (unique :
+      ∀ (i : ℕ),
+        ∀ e ∈ (D i).edges,
+          ∀ f ∈ (D i).edges,
+            (D i).src e = (D i).src f →
+              (D i).dst e = (D i).dst f → (D i).p e = (D i).p f → (D i).q e = (D i).q f → e = f)
+    (density : ∃ δ, 0 < δ ∧ ∀ᶠ (i : ℕ) in Filter.atTop, δ ≤ (input i).τ ^ 2 / (2 * (input i).K))
+    (grows : Filter.Tendsto (fun i => ↑(input i).Y) Filter.atTop Filter.atTop)
+    (bands : Liouville.Spectrum.Bands (fun i => ↑(input i).Y) (fun i => (input i).p) fun i => (input i).Pr)
+    (length : ∀ (s : ℕ), ∀ᶠ (i : ℕ) in Filter.atTop, (input i).Y ^ s ≤ (input i).L ^ (input i).T) :
+    Liouville.Tower.Series I P Γ
+structure Liouville.Tower.Scenario {G : Type} [Group G] {I : Type} (D : Liouville.Tower.Network ℝ I G)
+  (P : Subgroup (ℝ → G)) (Γ : Subgroup G) : Type
+number of parameters: 6
+fields:
+  Liouville.Tower.Scenario.sys : Liouville.Tower.System P Γ
+  Liouville.Tower.Scenario.Pr : Finset ℕ
+  Liouville.Tower.Scenario.p : ℝ
+  Liouville.Tower.Scenario.Y : ℕ
+  Liouville.Tower.Scenario.L : ℕ
+  Liouville.Tower.Scenario.T : ℕ
+  Liouville.Tower.Scenario.J : ℕ
+  Liouville.Tower.Scenario.K : ℝ
+  Liouville.Tower.Scenario.τ : ℝ
+  Liouville.Tower.Scenario.ρ : ℝ
+  Liouville.Tower.Scenario.β : ℝ
+  Liouville.Tower.Scenario.ξ : ℝ
+  Liouville.Tower.Scenario.c : ℝ
+  Liouville.Tower.Scenario.edges : ∀ i ∈ D.edges,
+      Liouville.Tower.Edge P Γ 1 (D.p i) (D.q i) (D.left i) (D.path (D.src i)) (D.path (D.dst i))
+  Liouville.Tower.Scenario.window : Liouville.ClusterPack.Window D.vertices self.Pr self.p self.Y
+  Liouville.Tower.Scenario.near : ∀ i ∈ D.edges, |↑(D.p i) * D.src i - ↑(D.q i) * D.dst i| ≤ self.p / 10
+  Liouville.Tower.Scenario.growth : Liouville.Tower.Growth D (↑self.Y) (↑self.Pr.card ^ 2) self.K self.τ self.ρ
+  Liouville.Tower.Scenario.positive : 0 < self.Y ∧ 0 < self.Pr.card ∧ 0 < self.L ∧ 0 < self.T ∧ 0 < self.J
+  Liouville.Tower.Scenario.signs : 0 < self.K ∧ 0 < self.c ∧ 0 < self.τ ∧ 0 < self.β ∧ 0 < self.ξ
+  Liouville.Tower.Scenario.band : ∀ r ∈ self.Pr, self.L ≤ r
+  Liouville.Tower.Scenario.loss : 4 * ↑self.T * self.ξ ≤ 1
+  Liouville.Tower.Scenario.ratio : 2 * self.K * self.τ ≤ self.c
+  Liouville.Tower.Scenario.range : self.τ ≤ self.K
+  Liouville.Tower.Scenario.frontier : 16 * self.K ≤ ↑self.J * self.τ
+  Liouville.Tower.Scenario.thin : 4 * self.K * self.β ≤ self.ξ * self.τ
+  Liouville.Tower.Scenario.remainder : self.ρ ≤ self.τ ^ 2 / (32 * self.K) * self.β * ↑self.Y * ↑self.Pr.card ^ 2
+  Liouville.Tower.Scenario.density : self.τ ≤ D.full.density (↑self.Pr.card ^ 2)
+  Liouville.Tower.Scenario.initial : 2 * self.c * D.full.mass ↑self.Y ≤ D.full.density (↑self.Pr.card ^ 2) ^ 2
+  Liouville.Tower.Scenario.local_data : ∀ (X : Liouville.Tower.State D P Γ),
+      self.τ ≤ X.A.density (↑self.Pr.card ^ 2) →
+        Nonempty (Liouville.Tower.Plan X self.Pr self.Y self.J self.β self.τ self.K)
+constructor:
+  Liouville.Tower.Scenario.mk {G : Type} [Group G] {I : Type} {D : Liouville.Tower.Network ℝ I G} {P : Subgroup (ℝ → G)}
+    {Γ : Subgroup G} (sys : Liouville.Tower.System P Γ) (Pr : Finset ℕ) (p : ℝ) (Y L T J : ℕ) (K τ ρ β ξ c : ℝ)
+    (edges : ∀ i ∈ D.edges, Liouville.Tower.Edge P Γ 1 (D.p i) (D.q i) (D.left i) (D.path (D.src i)) (D.path (D.dst i)))
+    (window : Liouville.ClusterPack.Window D.vertices Pr p Y)
+    (near : ∀ i ∈ D.edges, |↑(D.p i) * D.src i - ↑(D.q i) * D.dst i| ≤ p / 10)
+    (growth : Liouville.Tower.Growth D (↑Y) (↑Pr.card ^ 2) K τ ρ)
+    (positive : 0 < Y ∧ 0 < Pr.card ∧ 0 < L ∧ 0 < T ∧ 0 < J) (signs : 0 < K ∧ 0 < c ∧ 0 < τ ∧ 0 < β ∧ 0 < ξ)
+    (band : ∀ r ∈ Pr, L ≤ r) (loss : 4 * ↑T * ξ ≤ 1) (ratio : 2 * K * τ ≤ c) (range : τ ≤ K)
+    (frontier : 16 * K ≤ ↑J * τ) (thin : 4 * K * β ≤ ξ * τ) (remainder : ρ ≤ τ ^ 2 / (32 * K) * β * ↑Y * ↑Pr.card ^ 2)
+    (density : τ ≤ D.full.density (↑Pr.card ^ 2)) (initial : 2 * c * D.full.mass ↑Y ≤ D.full.density (↑Pr.card ^ 2) ^ 2)
+    (local_data :
+      ∀ (X : Liouville.Tower.State D P Γ),
+        τ ≤ X.A.density (↑Pr.card ^ 2) → Nonempty (Liouville.Tower.Plan X Pr Y J β τ K)) :
+    Liouville.Tower.Scenario D P Γ
+structure Liouville.Tower.Plan {G : Type} [Group G] {Γ : Subgroup G} {I : Type} {P : Subgroup (ℝ → G)}
+  {D : Liouville.Tower.Network ℝ I G} (X : Liouville.Tower.State D P Γ) (Pr : Finset ℕ) (Y J : ℕ) (β τ K : ℝ) : Type
+number of parameters: 13
+fields:
+  Liouville.Tower.Plan.d : ℕ
+  Liouville.Tower.Plan.k : ℕ
+  Liouville.Tower.Plan.C : ℕ
+  Liouville.Tower.Plan.h : ℕ
+  Liouville.Tower.Plan.t : ℕ
+  Liouville.Tower.Plan.N : ℕ
+  Liouville.Tower.Plan.a : ℕ
+  Liouville.Tower.Plan.u : ℕ
+  Liouville.Tower.Plan.n : ℕ
+  Liouville.Tower.Plan.m : ℕ
+  Liouville.Tower.Plan.A : Liouville.Tower.Schedule X Pr J self.u self.n self.m
+  Liouville.Tower.Plan.laws : self.A.Laws self.C self.h
+  Liouville.Tower.Plan.initial : Liouville.ClusterPack.Closure self.k X.A.incident (self.A.R 0)
+  Liouville.Tower.Plan.terminal : ∃ i l, Nonempty (self.A.Terminal i l self.t self.N)
+  Liouville.Tower.Plan.dp : 0 < self.d
+  Liouville.Tower.Plan.ap : 0 < self.a
+  Liouville.Tower.Plan.mp : 0 < self.m
+  Liouville.Tower.Plan.allowance : 16 ≤ ↑self.a * τ * β
+  Liouville.Tower.Plan.seed : 2 * K ≤ ↑self.d * τ ^ 2
+  Liouville.Tower.Plan.frequent : β * (6 * ↑(Liouville.Tower.Schedule.vertexCost self.d self.k)) ≤ 1
+  Liouville.Tower.Plan.primes : 2 * (18 * self.d) * (4 * (2 * (18 * self.d)) * self.k) ≤ Pr.card
+  Liouville.Tower.Plan.threshold : Liouville.ClusterPack.cost (2 * (18 * self.d)) self.k * self.A.θ 0 ≤ Pr.card
+  Liouville.Tower.Plan.root_room : 48 * self.t * self.N * Liouville.Tower.Schedule.rootCost self.d self.k *
+        Liouville.Tower.Schedule.vertexCost self.d self.k ≤
+      self.u ^ 2
+  Liouville.Tower.Plan.cut_room : 32 * self.a * (2 * Liouville.Tower.Schedule.rootCost self.d self.k) * self.t *
+        self.N ≤
+      self.u ^ 2
+  Liouville.Tower.Plan.relative : 32 * self.a * (2 * J + 1) * (2 * Liouville.Tower.Schedule.rootCost self.d self.k) ≤
+      self.n
+  Liouville.Tower.Plan.clique : 2 * self.h ≤ self.m
+  Liouville.Tower.Plan.rows : 32 * self.a * (2 * J + 1) * self.C * self.h ≤ self.m
+  Liouville.Tower.Plan.pairs : 64 * self.a * (2 * J + 1) * self.C ^ 2 * self.h * Pr.card ≤ self.m ^ 2
+constructor:
+  Liouville.Tower.Plan.mk {G : Type} [Group G] {Γ : Subgroup G} {I : Type} {P : Subgroup (ℝ → G)}
+    {D : Liouville.Tower.Network ℝ I G} {X : Liouville.Tower.State D P Γ} {Pr : Finset ℕ} {Y J : ℕ} {β τ K : ℝ}
+    (d k C h t N a u n m : ℕ) (A : Liouville.Tower.Schedule X Pr J u n m) (laws : A.Laws C h)
+    (initial : Liouville.ClusterPack.Closure k X.A.incident (A.R 0)) (terminal : ∃ i l, Nonempty (A.Terminal i l t N))
+    (dp : 0 < d) (ap : 0 < a) (mp : 0 < m) (allowance : 16 ≤ ↑a * τ * β) (seed : 2 * K ≤ ↑d * τ ^ 2)
+    (frequent : β * (6 * ↑(Liouville.Tower.Schedule.vertexCost d k)) ≤ 1)
+    (primes : 2 * (18 * d) * (4 * (2 * (18 * d)) * k) ≤ Pr.card)
+    (threshold : Liouville.ClusterPack.cost (2 * (18 * d)) k * A.θ 0 ≤ Pr.card)
+    (root_room : 48 * t * N * Liouville.Tower.Schedule.rootCost d k * Liouville.Tower.Schedule.vertexCost d k ≤ u ^ 2)
+    (cut_room : 32 * a * (2 * Liouville.Tower.Schedule.rootCost d k) * t * N ≤ u ^ 2)
+    (relative : 32 * a * (2 * J + 1) * (2 * Liouville.Tower.Schedule.rootCost d k) ≤ n) (clique : 2 * h ≤ m)
+    (rows : 32 * a * (2 * J + 1) * C * h ≤ m) (pairs : 64 * a * (2 * J + 1) * C ^ 2 * h * Pr.card ≤ m ^ 2) :
+    Liouville.Tower.Plan X Pr Y J β τ K
+def Liouville.Tower.Series.Realized : {G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {I : Type} →
+        {P : Subgroup (ℝ → G)} →
+          (A : Liouville.Tower.Series I P Γ) → A.Result → Liouville.Sliding.Scales → (ℕ → ℕ) → Prop :=
+fun {G} [Group G] {Γ} {I} {P} A Z U φ =>
+  ∃ ψ,
+    ∃ (ht : Filter.Tendsto ψ Filter.atTop Filter.atTop),
+      ∃ M,
+        (A.along ψ ht).Paint (A.sample Z ψ ht) M ∧
+          (Liouville.Collision.Nonabelian M ∨ ∃ b n K D, Liouville.Abelian.Realization D U φ)
+def Liouville.Tower.Series.Paint : {G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {I : Type} →
+        {P : Subgroup (ℝ → G)} →
+          (A : Liouville.Tower.Series I P Γ) → A.Result → (ℕ → Liouville.Collision.Mesh) → Prop :=
+fun {G} [Group G] {Γ} {I} {P} A Z M =>
+  Filter.Tendsto (fun i => (M i).Y) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun i => (M i).mesh) Filter.atTop (nhds 0) ∧
+      ∃ B b D C w,
+        0 < D ∧
+          0 < w ∧
+            ∀ᶠ (i : ℕ) in Filter.atTop,
+              (M i).Y ≤ ↑(A.input i).Y ∧
+                Liouville.Collision.Graph.Fine (M i) B ∧
+                  Liouville.Collision.Graph.Active (M i) ∧
+                    Liouville.Collision.CompatibleColors (M i) b D C ∧
+                      ∃ H, H.Colored ∧ A.Trace Z i w H ∧ ∀ v ∈ (M i).pairs, (M i).overlap v = H.avg v
+def Liouville.Tower.Series.Trace : {G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {I : Type} →
+        {P : Subgroup (ℝ → G)} →
+          (A : Liouville.Tower.Series I P Γ) →
+            A.Result → ℕ → ℕ → {M : Liouville.Collision.Mesh} → Liouville.Collision.Graph M → Prop :=
+fun {G} [Group G] {Γ} {I} {P} A Z i w {M} H =>
+  H.band = (A.input i).Pr ∧
+    H.P = (A.input i).p ∧
+      ∃ R label,
+        R ⊆ (Z i).retained ∧
+          (Z i).retained.card ≤ w * R.card ∧
+            Set.InjOn label ↑(A.D i).vertices ∧
+              ∀ e ∈ R,
+                ((A.D i).p e, (A.D i).q e) ∈ H.band ×ˢ H.band ∧
+                  (label ((A.D i).src e), label ((A.D i).dst e)) ∈ H.edges ((A.D i).p e, (A.D i).q e)
+theorem Liouville.Literature.pilatte_expansion : Liouville.Literature.GRH → Liouville.Tower.ExpansionInput :=
+fun h => Liouville.Coeff.LinearInput.expansion (Liouville.Literature.pilatte_linear h)
+def Liouville.Tower.ExpansionInput : Prop :=
+∀ (Y : ℕ → ℕ) (p : ℕ → ℝ) (Q : ℕ → Finset ℕ),
+  Filter.Tendsto (fun i => ↑(Y i)) Filter.atTop Filter.atTop →
+    Liouville.Spectrum.Bands (fun i => ↑(Y i)) p Q →
+      (∀ᶠ (i : ℕ) in Filter.atTop, p i ^ 3 ≤ ↑(Y i)) →
+        ∃ K v,
+          0 < K ∧
+            0 < v ∧
+              ∀ᶠ (i : ℕ) in Filter.atTop,
+                ∀ (S : Finset ℝ),
+                  (∀ x ∈ S, ↑(Y i) / 2 ≤ x ∧ x ≤ 2 * ↑(Y i)) →
+                    (∀ x ∈ S, ∀ y ∈ S, |x - y| < 1 → x = y) →
+                      ∀ U ⊆ S,
+                        ∀ V ⊆ S,
+                          ↑(Liouville.Tower.tuples U V (Q i) (p i)).card ≤
+                            K * (↑U.card * ↑V.card * ↑(Q i).card ^ 2 / ↑(Y i) + p i ^ (2 - v) * max ↑U.card ↑V.card)
+'Liouville.Literature.local_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.levent,
+ Liouville.Literature.pilatte_linear,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.local_tower {G I : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {M : Liouville.Tower.Model P Γ} (A : M.Sequence I) : ∃ M₀ η E, A.Lifted M₀ η E
+structure Liouville.Tower.Model {G : Type} [Group G] (P : Subgroup (ℝ → G)) (Γ : Subgroup G) : Type
+number of parameters: 4
+fields:
+  Liouville.Tower.Model.w : ℕ
+  Liouville.Tower.Model.N : ℕ
+  Liouville.Tower.Model.h : ℕ
+  Liouville.Tower.Model.z : ℕ
+  Liouville.Tower.Model.ρ : ℝ
+  Liouville.Tower.Model.coord : G → Fin self.w → ℝ
+  Liouville.Tower.Model.sys : Liouville.Tower.System P Γ
+  Liouville.Tower.Model.poly : ∀ E ∈ P, Liouville.Tower.Closure.Poly self.coord self.N E
+  Liouville.Tower.Model.inj : Function.Injective self.coord
+  Liouville.Tower.Model.positive : 0 < self.ρ
+  Liouville.Tower.Model.step : Liouville.Tower.Closure.TwoStep Γ self.coord self.ρ
+  Liouville.Tower.Model.growth : Liouville.Tower.Priming.Growth self.coord
+  Liouville.Tower.Model.Z : Liouville.Tower.Priming.Layer Γ self.h self.z
+  Liouville.Tower.Model.project : Liouville.Tower.Priming.Projection self.Z self.coord
+constructor:
+  Liouville.Tower.Model.mk {G : Type} [Group G] {P : Subgroup (ℝ → G)} {Γ : Subgroup G} (w N h z : ℕ) (ρ : ℝ)
+    (coord : G → Fin w → ℝ) (sys : Liouville.Tower.System P Γ) (poly : ∀ E ∈ P, Liouville.Tower.Closure.Poly coord N E)
+    (inj : Function.Injective coord) (positive : 0 < ρ) (step : Liouville.Tower.Closure.TwoStep Γ coord ρ)
+    (growth : Liouville.Tower.Priming.Growth coord) (Z : Liouville.Tower.Priming.Layer Γ h z)
+    (project : Liouville.Tower.Priming.Projection Z coord) : Liouville.Tower.Model P Γ
+structure Liouville.Tower.Model.Region {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  (M : Liouville.Tower.Model P Γ) (D : Liouville.Tower.Network ℝ I G) (Y : ℕ) (Pr : Finset ℕ) (p L ε : ℝ) : Prop
+number of parameters: 12
+fields:
+  Liouville.Tower.Model.Region.window : Liouville.ClusterPack.Window D.vertices Pr p Y
+  Liouville.Tower.Model.Region.primes : ∀ r ∈ Pr, Nat.Prime r
+  Liouville.Tower.Model.Region.labels : ∀ i ∈ D.edges, D.p i ∈ Pr ∧ D.q i ∈ Pr
+  Liouville.Tower.Model.Region.distinct : Liouville.Tower.Priming.InjectiveEdges D
+  Liouville.Tower.Model.Region.ordered : ∀ i ∈ D.edges, D.p i < D.q i
+  Liouville.Tower.Model.Region.narrow : ∀ i ∈ D.edges, |↑(D.p i) * D.src i - ↑(D.q i) * D.dst i| ≤ p / 10
+  Liouville.Tower.Model.Region.paths : ∀ x ∈ D.vertices, D.path x ∈ P
+  Liouville.Tower.Model.Region.edges : ∀ i ∈ D.edges,
+      Liouville.Tower.Edge P Γ 1 (D.p i) (D.q i) (D.left i) (D.path (D.src i)) (D.path (D.dst i))
+  Liouville.Tower.Model.Region.net : ∀ i ∈ D.edges,
+      ∀ (t : ℝ), |↑(D.q i) * t / L - D.src i| ≤ 1 → Liouville.Tower.Closure.box M.coord ε (D.left i t)
+constructor:
+  Liouville.Tower.Model.Region.mk {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+    {M : Liouville.Tower.Model P Γ} {D : Liouville.Tower.Network ℝ I G} {Y : ℕ} {Pr : Finset ℕ} {p L ε : ℝ}
+    (window : Liouville.ClusterPack.Window D.vertices Pr p Y) (primes : ∀ r ∈ Pr, Nat.Prime r)
+    (labels : ∀ i ∈ D.edges, D.p i ∈ Pr ∧ D.q i ∈ Pr) (distinct : Liouville.Tower.Priming.InjectiveEdges D)
+    (ordered : ∀ i ∈ D.edges, D.p i < D.q i)
+    (narrow : ∀ i ∈ D.edges, |↑(D.p i) * D.src i - ↑(D.q i) * D.dst i| ≤ p / 10)
+    (paths : ∀ x ∈ D.vertices, D.path x ∈ P)
+    (edges : ∀ i ∈ D.edges, Liouville.Tower.Edge P Γ 1 (D.p i) (D.q i) (D.left i) (D.path (D.src i)) (D.path (D.dst i)))
+    (net :
+      ∀ i ∈ D.edges, ∀ (t : ℝ), |↑(D.q i) * t / L - D.src i| ≤ 1 → Liouville.Tower.Closure.box M.coord ε (D.left i t)) :
+    M.Region D Y Pr p L ε
+structure Liouville.Tower.Model.Sequence {G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  (M : Liouville.Tower.Model P Γ) (I : Type) : Type
+number of parameters: 6
+fields:
+  Liouville.Tower.Model.Sequence.D : ℕ → Liouville.Tower.Network ℝ I G
+  Liouville.Tower.Model.Sequence.Y : ℕ → ℕ
+  Liouville.Tower.Model.Sequence.Q : ℕ → Finset ℕ
+  Liouville.Tower.Model.Sequence.p : ℕ → ℝ
+  Liouville.Tower.Model.Sequence.L : ℕ → ℝ
+  Liouville.Tower.Model.Sequence.ε : ℝ
+  Liouville.Tower.Model.Sequence.δ : ℝ
+  Liouville.Tower.Model.Sequence.ep : 0 ≤ self.ε
+  Liouville.Tower.Model.Sequence.dp : 0 < self.δ
+  Liouville.Tower.Model.Sequence.grows : Filter.Tendsto (fun i => ↑(self.Y i)) Filter.atTop Filter.atTop
+  Liouville.Tower.Model.Sequence.bands : Liouville.Spectrum.Bands (fun i => ↑(self.Y i)) self.p self.Q
+  Liouville.Tower.Model.Sequence.slow : ∀ᶠ (i : ℕ) in Filter.atTop, self.p i ^ 3 ≤ ↑(self.Y i)
+  Liouville.Tower.Model.Sequence.long : ∀ᶠ (i : ℕ) in Filter.atTop, self.p i ^ 10 ≤ self.L i
+  Liouville.Tower.Model.Sequence.sites : ∀ (i : ℕ),
+      M.Region (self.D i) (self.Y i) (self.Q i) (self.p i) (self.L i) self.ε
+  Liouville.Tower.Model.Sequence.range : ∀ (i : ℕ), ∀ x ∈ (self.D i).vertices, ↑(self.Y i) / 2 ≤ x
+  Liouville.Tower.Model.Sequence.density : ∀ (i : ℕ),
+      self.δ * ↑(self.Y i) * ↑(self.Q i).card ^ 2 ≤ ↑(self.D i).edges.card
+  Liouville.Tower.Model.Sequence.regular : ∀ (b : ℕ),
+      ∀ᶠ (i : ℕ) in Filter.atTop, ∀ v ∈ (self.D i).vertices, M.Z.Aperiodic ((self.D i).path v) M.N b v (self.L i)
+constructor:
+  Liouville.Tower.Model.Sequence.mk {G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+    {M : Liouville.Tower.Model P Γ} {I : Type} (D : ℕ → Liouville.Tower.Network ℝ I G) (Y : ℕ → ℕ) (Q : ℕ → Finset ℕ)
+    (p L : ℕ → ℝ) (ε δ : ℝ) (ep : 0 ≤ ε) (dp : 0 < δ)
+    (grows : Filter.Tendsto (fun i => ↑(Y i)) Filter.atTop Filter.atTop)
+    (bands : Liouville.Spectrum.Bands (fun i => ↑(Y i)) p Q) (slow : ∀ᶠ (i : ℕ) in Filter.atTop, p i ^ 3 ≤ ↑(Y i))
+    (long : ∀ᶠ (i : ℕ) in Filter.atTop, p i ^ 10 ≤ L i) (sites : ∀ (i : ℕ), M.Region (D i) (Y i) (Q i) (p i) (L i) ε)
+    (range : ∀ (i : ℕ), ∀ x ∈ (D i).vertices, ↑(Y i) / 2 ≤ x)
+    (density : ∀ (i : ℕ), δ * ↑(Y i) * ↑(Q i).card ^ 2 ≤ ↑(D i).edges.card)
+    (regular :
+      ∀ (b : ℕ), ∀ᶠ (i : ℕ) in Filter.atTop, ∀ v ∈ (D i).vertices, M.Z.Aperiodic ((D i).path v) M.N b v (L i)) :
+    M.Sequence I
+def Liouville.Tower.Model.Sequence.Lifted : {I G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {P : Subgroup (ℝ → G)} →
+        {M : Liouville.Tower.Model P Γ} → M.Sequence I → (ℕ → ℕ) → (ℕ → ℝ → ℝ → G) → (ℕ → Finset I) → Prop :=
+fun {I G} [Group G] {Γ} {P} {M} A M₀ η E =>
+  (∀ (s : ℕ), ∀ᶠ (i : ℕ) in Filter.atTop, A.Y i ^ s ≤ M₀ i) ∧
+    (∀ (i : ℕ) (x : ℝ), η i x ∈ Liouville.Tower.valid P Γ 1) ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ᶠ (i : ℕ) in Filter.atTop,
+            E i ⊆ (A.D i).edges ∧
+              δ * ↑(A.Y i) * ↑(A.Q i).card ^ 2 ≤ ↑(E i).card ∧
+                ∀ e ∈ E i,
+                  Liouville.Tower.Edge P Γ (M₀ i) ((A.D i).p e) ((A.D i).q e) ((A.D i).left e)
+                    ((A.D i).path ((A.D i).src e) * η i ((A.D i).src e))
+                    ((A.D i).path ((A.D i).dst e) * η i ((A.D i).dst e))
+'Liouville.Literature.disjunctive_of_configurations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.equal_box_leibman,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.nilsequence_estimates,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.pilatte_linear,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.disjunctive_of_configurations (geometry : Liouville.NilCatalog.Geometry) :
+  Liouville.Disjunctive Liouville.number
+def Liouville.NilCatalog.Geometry : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B) (K : ℝ),
+  0 ≤ K →
+    ∀ (f : B.Y → ℝ),
+      Liouville.Observable K f →
+        0 < m.dim →
+          ∀ (q : ℕ),
+            0 < q →
+              Liouville.NilCatalog.Lower m.dim →
+                ∀ (A : Liouville.Sliding.Scales) (η δ : ℝ),
+                  0 < η →
+                    0 < δ →
+                      ∃ T,
+                        ∀ (φ : ℕ → ℕ) (S : ℕ → Finset ℕ),
+                          Filter.Tendsto φ Filter.atTop Filter.atTop →
+                            (∀ (n : ℕ), Liouville.Sliding.Many A (Liouville.NilCatalog.masked B f q) η δ (φ n) (S n)) →
+                              Liouville.NilCatalog.Clean T A φ S →
+                                Liouville.Spectrum.Ready (Liouville.NilCatalog.masked B f q) A φ S η →
+                                  Liouville.NilCatalog.Configurations A φ
+def Liouville.NilCatalog.Configurations : Liouville.Sliding.Scales → (ℕ → ℕ) → Prop :=
+fun U φ =>
+  ∃ G I x P Γ M A, ∀ (S : Liouville.Tower.Series I P Γ), A.Aligned S → ∀ (Z : S.Result), S.Fine Z → S.Realized Z U φ
+axiom Liouville.Literature.pilatte_linear : Liouville.Literature.GRH → Liouville.Coeff.LinearInput
+def Liouville.Coeff.LinearInput : Prop :=
+∀ (Y : ℕ → ℕ) (p : ℕ → ℝ) (Q : ℕ → Finset ℕ) (B : ℕ),
+  Filter.Tendsto (fun i => ↑(Y i)) Filter.atTop Filter.atTop →
+    Liouville.Spectrum.Bands (fun i => ↑(Y i)) p Q →
+      (∀ᶠ (i : ℕ) in Filter.atTop, p i ^ 3 ≤ ↑(Y i)) →
+        ∃ K v,
+          0 < K ∧
+            0 < v ∧
+              ∀ᶠ (i : ℕ) in Filter.atTop,
+                ∀ (S : Finset ℝ),
+                  (∀ x ∈ S, ↑(Y i) / 2 ≤ x ∧ x ≤ 2 * ↑(Y i)) →
+                    (∀ x ∈ S, ∀ y ∈ S, |x - y| < 1 → x = y) →
+                      ∀ U ⊆ S,
+                        ∀ V ⊆ S,
+                          ∀ (e : ℕ),
+                            0 < e →
+                              e ≤ Y i ^ B →
+                                ∀ (a b : ℝ → (ZMod e)ˣ),
+                                  ↑(Liouville.Coeff.cross U V (Q i) (p i) e a b).card ≤
+                                    K *
+                                      (↑U.card * ↑V.card * ↑(Q i).card ^ 2 / ↑(Y i) / ↑e.totient +
+                                        p i ^ (2 - v) * max ↑U.card ↑V.card)
+'Liouville.Literature.normalize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.levent,
+ Liouville.Literature.pilatte_linear,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.normalize {G I : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {M : Liouville.Tower.Model P Γ} (A : M.Sequence I) (C : Liouville.Coeff.Chart M) :
+  Nonempty (Liouville.Coeff.Normalized A C)
+structure Liouville.Coeff.Chart {G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  (M : Liouville.Tower.Model P Γ) : Type
+number of parameters: 5
+fields:
+  Liouville.Coeff.Chart.J : Fin M.z → Fin M.h → Fin M.h → ℝ
+  Liouville.Coeff.Chart.m : ℕ
+  Liouville.Coeff.Chart.pos : 0 < self.m
+  Liouville.Coeff.Chart.rat : ∀ (v : Fin M.z) (u w : Fin M.h), Liouville.Coeff.Near self.m 0 (self.J v u w)
+  Liouville.Coeff.Chart.hor : ∀ (x y : G), M.Z.hor (x * y) = M.Z.hor x + M.Z.hor y
+  Liouville.Coeff.Chart.ver : ∀ (x y : G) (v : Fin M.z),
+      M.Z.ver (x * y) v = M.Z.ver x v + M.Z.ver y v + ∑ u, ∑ w, self.J v u w * (M.Z.hor x u * M.Z.hor y w)
+constructor:
+  Liouville.Coeff.Chart.mk {G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)} {M : Liouville.Tower.Model P Γ}
+    (J : Fin M.z → Fin M.h → Fin M.h → ℝ) (m : ℕ) (pos : 0 < m)
+    (rat : ∀ (v : Fin M.z) (u w : Fin M.h), Liouville.Coeff.Near m 0 (J v u w))
+    (hor : ∀ (x y : G), M.Z.hor (x * y) = M.Z.hor x + M.Z.hor y)
+    (ver :
+      ∀ (x y : G) (v : Fin M.z),
+        M.Z.ver (x * y) v = M.Z.ver x v + M.Z.ver y v + ∑ u, ∑ w, J v u w * (M.Z.hor x u * M.Z.hor y w)) :
+    Liouville.Coeff.Chart M
+structure Liouville.Coeff.Rescaled {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {M : Liouville.Tower.Model P Γ} (A : M.Sequence I) : Type
+number of parameters: 7
+fields:
+  Liouville.Coeff.Rescaled.E : ℕ → Finset I
+  Liouville.Coeff.Rescaled.δ : ℝ
+  Liouville.Coeff.Rescaled.many : Liouville.Coeff.Many A self.E self.δ
+  Liouville.Coeff.Rescaled.m : ℕ → ℕ
+  Liouville.Coeff.Rescaled.huge : Liouville.Coeff.Huge A.Y self.m
+  Liouville.Coeff.Rescaled.η : ℕ → ℝ → ℝ → G
+  Liouville.Coeff.Rescaled.integral : ∀ (i : ℕ) (x : ℝ), self.η i x ∈ Liouville.Tower.valid P Γ 1
+  Liouville.Coeff.Rescaled.path : ℕ → ℝ → ℝ → G
+  Liouville.Coeff.Rescaled.left : ℕ → I → ℝ → G
+  Liouville.Coeff.Rescaled.right : ℕ → I → ℝ → G
+  Liouville.Coeff.Rescaled.path_eq : ∀ (i : ℕ) (x : ℝ),
+      self.path i x = (Liouville.Tower.scale (1 / ↑(self.m i))) ((A.D i).path x * self.η i x)
+  Liouville.Coeff.Rescaled.left_eq : ∀ (i : ℕ) (e : I),
+      self.left i e = (Liouville.Tower.scale (1 / ↑(self.m i))) ((A.D i).left e)
+  Liouville.Coeff.Rescaled.paths : ∀ᶠ (i : ℕ) in Filter.atTop, ∀ x ∈ Liouville.Coeff.ends A self.E i, self.path i x ∈ P
+  Liouville.Coeff.Rescaled.errors : ∀ᶠ (i : ℕ) in Filter.atTop, ∀ e ∈ self.E i, self.left i e ∈ P
+  Liouville.Coeff.Rescaled.right_mem : ∀ᶠ (i : ℕ) in Filter.atTop,
+      ∀ e ∈ self.E i, self.right i e ∈ Liouville.Tower.valid P Γ 1
+  Liouville.Coeff.Rescaled.law : ∀ᶠ (i : ℕ) in Filter.atTop,
+      ∀ e ∈ self.E i,
+        ∀ (t : ℝ),
+          self.path i ((A.D i).src e) (↑((A.D i).q e) * t) =
+            self.left i e t * self.path i ((A.D i).dst e) (↑((A.D i).p e) * t) * self.right i e t
+constructor:
+  Liouville.Coeff.Rescaled.mk {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+    {M : Liouville.Tower.Model P Γ} {A : M.Sequence I} (E : ℕ → Finset I) (δ : ℝ) (many : Liouville.Coeff.Many A E δ)
+    (m : ℕ → ℕ) (huge : Liouville.Coeff.Huge A.Y m) (η : ℕ → ℝ → ℝ → G)
+    (integral : ∀ (i : ℕ) (x : ℝ), η i x ∈ Liouville.Tower.valid P Γ 1) (path : ℕ → ℝ → ℝ → G)
+    (left right : ℕ → I → ℝ → G)
+    (path_eq : ∀ (i : ℕ) (x : ℝ), path i x = (Liouville.Tower.scale (1 / ↑(m i))) ((A.D i).path x * η i x))
+    (left_eq : ∀ (i : ℕ) (e : I), left i e = (Liouville.Tower.scale (1 / ↑(m i))) ((A.D i).left e))
+    (paths : ∀ᶠ (i : ℕ) in Filter.atTop, ∀ x ∈ Liouville.Coeff.ends A E i, path i x ∈ P)
+    (errors : ∀ᶠ (i : ℕ) in Filter.atTop, ∀ e ∈ E i, left i e ∈ P)
+    (right_mem : ∀ᶠ (i : ℕ) in Filter.atTop, ∀ e ∈ E i, right i e ∈ Liouville.Tower.valid P Γ 1)
+    (law :
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        ∀ e ∈ E i,
+          ∀ (t : ℝ),
+            path i ((A.D i).src e) (↑((A.D i).q e) * t) =
+              left i e t * path i ((A.D i).dst e) (↑((A.D i).p e) * t) * right i e t) :
+    Liouville.Coeff.Rescaled A
+structure Liouville.Coeff.Normalized {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {M : Liouville.Tower.Model P Γ} (A : M.Sequence I) (C : Liouville.Coeff.Chart M) : Type
+number of parameters: 8
+fields:
+  Liouville.Coeff.Normalized.D : Liouville.Coeff.Rescaled A
+  Liouville.Coeff.Normalized.X : Liouville.Coeff.Logs M (Liouville.Coeff.ends A self.D.E) self.D.path
+  Liouville.Coeff.Normalized.L : Liouville.Coeff.Logs M self.D.E self.D.left
+  Liouville.Coeff.Normalized.F : Liouville.Coeff.Logs M self.D.E self.D.right
+  Liouville.Coeff.Normalized.U : ℕ → Finset I
+  Liouville.Coeff.Normalized.δ : ℝ
+  Liouville.Coeff.Normalized.many : Liouville.Coeff.Many A self.U self.δ
+  Liouville.Coeff.Normalized.sub : ∀ᶠ (i : ℕ) in Filter.atTop, self.U i ⊆ self.D.E i
+  Liouville.Coeff.Normalized.b : ℕ
+  Liouville.Coeff.Normalized.c : ℕ
+  Liouville.Coeff.Normalized.r : Fin M.h → Liouville.Coeff.Field ℝ
+  Liouville.Coeff.Normalized.s : Fin M.z → Liouville.Coeff.Field ℝ
+  Liouville.Coeff.Normalized.horizontal : Liouville.Coeff.Reduced A self.U self.D.R M.N self.b self.X.x self.r self.L.x
+      self.F.x
+  Liouville.Coeff.Normalized.central : Liouville.Coeff.Reduced A self.U self.D.R (M.N + M.N) self.c
+      (Liouville.Coeff.vertical C.J self.X.x self.r self.X.z) self.s
+      (Liouville.Coeff.centralError A C.J (self.X.x - self.r) self.L.x (Liouville.Coeff.adjusted A self.F.x self.r)
+        self.L.z)
+      (Liouville.Coeff.transported A C.J self.r self.F.x self.F.z)
+constructor:
+  Liouville.Coeff.Normalized.mk {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+    {M : Liouville.Tower.Model P Γ} {A : M.Sequence I} {C : Liouville.Coeff.Chart M} (D : Liouville.Coeff.Rescaled A)
+    (X : Liouville.Coeff.Logs M (Liouville.Coeff.ends A D.E) D.path) (L : Liouville.Coeff.Logs M D.E D.left)
+    (F : Liouville.Coeff.Logs M D.E D.right) (U : ℕ → Finset I) (δ : ℝ) (many : Liouville.Coeff.Many A U δ)
+    (sub : ∀ᶠ (i : ℕ) in Filter.atTop, U i ⊆ D.E i) (b c : ℕ) (r : Fin M.h → Liouville.Coeff.Field ℝ)
+    (s : Fin M.z → Liouville.Coeff.Field ℝ) (horizontal : Liouville.Coeff.Reduced A U D.R M.N b X.x r L.x F.x)
+    (central :
+      Liouville.Coeff.Reduced A U D.R (M.N + M.N) c (Liouville.Coeff.vertical C.J X.x r X.z) s
+        (Liouville.Coeff.centralError A C.J (X.x - r) L.x (Liouville.Coeff.adjusted A F.x r) L.z)
+        (Liouville.Coeff.transported A C.J r F.x F.z)) :
+    Liouville.Coeff.Normalized A C
+structure Liouville.Coeff.Reduced {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {M : Liouville.Tower.Model P Γ} {h : ℕ} (A : M.Sequence I) (E : ℕ → Finset I) (R : ℕ → ℕ) (d b : ℕ)
+  (x r : Fin h → Liouville.Coeff.Field ℝ) (l g : Fin h → Liouville.Coeff.Field I) : Prop
+number of parameters: 16
+fields:
+  Liouville.Coeff.Reduced.den : 0 < b
+  Liouville.Coeff.Reduced.degR : ∀ (u : Fin h), Liouville.Coeff.Level (Liouville.Coeff.ends A E) d (r u)
+  Liouville.Coeff.Reduced.fixedR : ∀ (u : Fin h), Liouville.Coeff.Fixed b (Liouville.Coeff.ends A E) (r u)
+  Liouville.Coeff.Reduced.degree : ∀ (u : Fin h), Liouville.Coeff.Level (Liouville.Coeff.ends A E) d ((x - r) u)
+  Liouville.Coeff.Reduced.bound : ∀ (u : Fin h), Liouville.Coeff.Controlled A.Y R (Liouville.Coeff.ends A E) ((x - r) u)
+  Liouville.Coeff.Reduced.constant : ∀ (u : Fin h), Liouville.Coeff.Level E 0 (Liouville.Coeff.adjusted A g r u)
+  Liouville.Coeff.Reduced.fixed : ∀ (u : Fin h), Liouville.Coeff.Fixed b E (Liouville.Coeff.adjusted A g r u)
+  Liouville.Coeff.Reduced.size : ∀ (u : Fin h), Liouville.Coeff.Controlled A.Y R E (Liouville.Coeff.adjusted A g r u)
+  Liouville.Coeff.Reduced.law : ∀ (u : Fin h),
+      Liouville.Coeff.Same E (Liouville.Coeff.change A ((x - r) u)) (Liouville.Coeff.adjusted A g r u + l u)
+constructor:
+  Liouville.Coeff.Reduced.mk {I G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+    {M : Liouville.Tower.Model P Γ} {h : ℕ} {A : M.Sequence I} {E : ℕ → Finset I} {R : ℕ → ℕ} {d b : ℕ}
+    {x r : Fin h → Liouville.Coeff.Field ℝ} {l g : Fin h → Liouville.Coeff.Field I} (den : 0 < b)
+    (degR : ∀ (u : Fin h), Liouville.Coeff.Level (Liouville.Coeff.ends A E) d (r u))
+    (fixedR : ∀ (u : Fin h), Liouville.Coeff.Fixed b (Liouville.Coeff.ends A E) (r u))
+    (degree : ∀ (u : Fin h), Liouville.Coeff.Level (Liouville.Coeff.ends A E) d ((x - r) u))
+    (bound : ∀ (u : Fin h), Liouville.Coeff.Controlled A.Y R (Liouville.Coeff.ends A E) ((x - r) u))
+    (constant : ∀ (u : Fin h), Liouville.Coeff.Level E 0 (Liouville.Coeff.adjusted A g r u))
+    (fixed : ∀ (u : Fin h), Liouville.Coeff.Fixed b E (Liouville.Coeff.adjusted A g r u))
+    (size : ∀ (u : Fin h), Liouville.Coeff.Controlled A.Y R E (Liouville.Coeff.adjusted A g r u))
+    (law :
+      ∀ (u : Fin h),
+        Liouville.Coeff.Same E (Liouville.Coeff.change A ((x - r) u)) (Liouville.Coeff.adjusted A g r u + l u)) :
+    Liouville.Coeff.Reduced A E R d b x r l g
+def Liouville.Coeff.Paint : {I G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {P : Subgroup (ℝ → G)} →
+        {M : Liouville.Tower.Model P Γ} →
+          M.Sequence I → (ℕ → Finset I) → (ℕ → ℕ) → (ℕ → Liouville.Collision.Mesh) → Prop :=
+fun {I G} [Group G] {Γ} {P} {M} A E ψ U =>
+  Filter.Tendsto (fun i => (U i).Y) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun i => (U i).mesh) Filter.atTop (nhds 0) ∧
+      ∃ B b D C,
+        0 < D ∧
+          ∀ᶠ (i : ℕ) in Filter.atTop,
+            (U i).Y ≤ ↑(A.Y (ψ i)) ∧
+              Liouville.Collision.Graph.Fine (U i) B ∧
+                Liouville.Collision.Graph.Active (U i) ∧
+                  Liouville.Collision.CompatibleColors (U i) b D C ∧
+                    ∃ H,
+                      H.Colored ∧
+                        H.band = A.Q (ψ i) ∧
+                          H.P = A.p (ψ i) ∧
+                            (∃ label,
+                                Set.InjOn label ↑(Liouville.Coeff.ends A E (ψ i)) ∧
+                                  ∀ e ∈ E (ψ i),
+                                    (label ((A.D (ψ i)).src e), label ((A.D (ψ i)).dst e)) ∈
+                                      H.edges ((A.D (ψ i)).p e, (A.D (ψ i)).q e)) ∧
+                              ∀ v ∈ (U i).pairs, (U i).overlap v = H.avg v
+'Liouville.Literature.disjunctive_of_reduced_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.equal_box_leibman,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.nilsequence_estimates,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.pilatte_linear,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.disjunctive_of_reduced_geometry (geometry : Liouville.NilCatalog.ReducedGeometry) :
+  Liouville.Disjunctive Liouville.number
+def Liouville.NilCatalog.AfterReduction : Liouville.Sliding.Scales → (ℕ → ℕ) → Prop :=
+fun U φ =>
+  ∃ G I x P Γ M A C,
+    ∀ (Z : Liouville.Coeff.Normalized A C),
+      ∃ ψ W,
+        Filter.Tendsto ψ Filter.atTop Filter.atTop ∧
+          Liouville.Coeff.Paint A Z.U ψ W ∧
+            (Liouville.Collision.Nonabelian W ∨ ∃ b n K D, Liouville.Abelian.Realization D U φ)
+def Liouville.NilCatalog.ReducedGeometry : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B) (K : ℝ),
+  0 ≤ K →
+    ∀ (f : B.Y → ℝ),
+      Liouville.Observable K f →
+        0 < m.dim →
+          ∀ (q : ℕ),
+            0 < q →
+              Liouville.NilCatalog.Lower m.dim →
+                ∀ (A : Liouville.Sliding.Scales) (η δ : ℝ),
+                  0 < η →
+                    0 < δ →
+                      ∃ T,
+                        ∀ (φ : ℕ → ℕ) (S : ℕ → Finset ℕ),
+                          Filter.Tendsto φ Filter.atTop Filter.atTop →
+                            (∀ (n : ℕ), Liouville.Sliding.Many A (Liouville.NilCatalog.masked B f q) η δ (φ n) (S n)) →
+                              Liouville.NilCatalog.Clean T A φ S →
+                                Liouville.Spectrum.Ready (Liouville.NilCatalog.masked B f q) A φ S η →
+                                  Liouville.NilCatalog.AfterReduction A φ
+'Liouville.Literature.disjunctive_of_initial_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.equal_box_leibman,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.nilsequence_estimates,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.pilatte_linear,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.disjunctive_of_initial_geometry (geometry : Liouville.NilCatalog.InitialGeometry) :
+  Liouville.Disjunctive Liouville.number
+def Liouville.NilCatalog.InitialGeometry : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B) (K : ℝ),
+  0 ≤ K →
+    ∀ (f : B.Y → ℝ),
+      Liouville.Observable K f →
+        0 < m.dim →
+          ∀ (q : ℕ),
+            0 < q →
+              Liouville.NilCatalog.Lower m.dim →
+                ∀ (A : Liouville.Sliding.Scales) (η δ : ℝ),
+                  0 < η →
+                    0 < δ →
+                      ∃ T,
+                        ∀ (φ : ℕ → ℕ) (S : ℕ → Finset ℕ),
+                          Filter.Tendsto φ Filter.atTop Filter.atTop →
+                            (∀ (n : ℕ), Liouville.Sliding.Many A (Liouville.NilCatalog.masked B f q) η δ (φ n) (S n)) →
+                              Liouville.NilCatalog.Clean T A φ S →
+                                Liouville.Spectrum.Ready (Liouville.NilCatalog.masked B f q) A φ S η →
+                                  Liouville.NilCatalog.Initial A φ
+def Liouville.NilCatalog.Initial : Liouville.Sliding.Scales → (ℕ → ℕ) → Prop :=
+fun U φ =>
+  ∃ G I x P Γ M A C,
+    Liouville.Tile.Aligned A ∧
+      ((Liouville.Tile.Excluded A ∧
+          ∃ v J, Liouville.Tile.Skew J ∧ (∃ i, J i ≠ 0) ∧ ∀ (i j : Fin M.h), C.J v i j = ↑(J i j) / 2) ∨
+        Liouville.Tile.TorusData A U φ)
+def Liouville.Tile.Aligned : {I G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} → {P : Subgroup (ℝ → G)} → {M : Liouville.Tower.Model P Γ} → M.Sequence I → Prop :=
+fun {I G} [Group G] {Γ} {P} {M} A =>
+  ∀ᶠ (i : ℕ) in Filter.atTop,
+    ∃ Y ≤ ↑(A.Y i),
+      ↑(A.Y i) ≤ 2 * Y ∧
+        ↑(A.D i).vertices.card ≤ Y ∧
+          (∀ x ∈ (A.D i).vertices, Y ≤ x ∧ x ≤ 2 * Y) ∧
+            ∀ e ∈ (A.D i).edges,
+              Liouville.Collision.bucket (A.p i) ((A.D i).src e) ((A.D i).q e) =
+                Liouville.Collision.bucket (A.p i) ((A.D i).dst e) ((A.D i).p e)
+def Liouville.Tile.Excluded : {I G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} → {P : Subgroup (ℝ → G)} → {M : Liouville.Tower.Model P Γ} → M.Sequence I → Prop :=
+fun {I G} [Group G] {Γ} {P} {M} A =>
+  ∀ (m : Fin M.h → ℤ),
+    m ≠ 0 →
+      ∀ (d : ℕ) (H : ℝ),
+        ∀ᶠ (i : ℕ) in Filter.atTop,
+          ∀ x ∈ (A.D i).vertices,
+            ∀ (p : Polynomial ℝ),
+              (∀ (t : ℝ), M.Z.FormValue ((A.D i).path x) m t = Polynomial.eval t p) →
+                ¬Liouville.Collision.Horizontal p (Liouville.Tower.Priming.window x (A.L i)) d H
+def Liouville.Tile.TorusData : {I G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {P : Subgroup (ℝ → G)} →
+        {M : Liouville.Tower.Model P Γ} → M.Sequence I → Liouville.Sliding.Scales → (ℕ → ℕ) → Prop :=
+fun {I G} [Group G] {Γ} {P} {M} A U φ =>
+  ∃ σ F η q,
+    ∃ (hq : 0 < q),
+      Filter.Tendsto σ Filter.atTop Filter.atTop ∧
+        0 < η ∧ ∀ᶠ (i : ℕ) in Filter.atTop, Liouville.Tile.Sampled A (U.X (φ (σ i))) (U.H (φ (σ i))) i F η hq
+def Liouville.Tile.Sampled : {I G : Type} →
+  [inst : Group G] →
+    {Γ : Subgroup G} →
+      {P : Subgroup (ℝ → G)} →
+        {M : Liouville.Tower.Model P Γ} →
+          {q : ℕ} → M.Sequence I → ℕ → ℕ → ℕ → C(Liouville.Abelian.Torus M.h, ℝ) → ℝ → 0 < q → Prop :=
+fun {I G} [Group G] {Γ} {P} {M} {q} A X H i F η hq =>
+  Liouville.Sliding.Spaced X H (Finset.image (Liouville.Tile.label A i) (A.D i).vertices) ∧
+    ↑(A.Y i) * ↑H ≤ ↑X ∧
+      ↑X ≤ 100 * ↑(A.Y i) * ↑H ∧
+        ∀ x ∈ (A.D i).vertices,
+          A.L i * x = ↑(Liouville.Tile.label A i x) ∧
+            Liouville.Tile.strong M ((A.D i).path x) F η (Liouville.Tile.label A i x) H hq
+axiom Liouville.Literature.malcev_quotient : Liouville.Launch.ChartInput
+def Liouville.Launch.ChartInput : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B),
+  0 < m.dim → ∀ (D : ℕ), ∃ G x P Γ M, Nonempty (Liouville.Launch.QuotientChart m D M)
+structure Liouville.Launch.QuotientChart {G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+  {B : Liouville.OrbitCharts} (m : Liouville.MalcevModel B) (D : ℕ) (M : Liouville.Tower.Model P Γ) : Type
+number of parameters: 8
+fields:
+  Liouville.Launch.QuotientChart.π : m.H →* G
+  Liouville.Launch.QuotientChart.lattice : ∀ a ∈ m.lattice, self.π a ∈ Γ
+  Liouville.Launch.QuotientChart.paths : ∀ (g : ℝ → m.H), Liouville.Tower.Closure.Poly (⇑m.coord) D g → ⇑self.π ∘ g ∈ P
+  Liouville.Launch.QuotientChart.bounded : ∀ (C : ℝ),
+      ∃ C',
+        0 ≤ C' ∧
+          ∀ (a : m.H), Liouville.Tower.Closure.box (⇑m.coord) C a → Liouville.Tower.Closure.box M.coord C' (self.π a)
+  Liouville.Launch.QuotientChart.tor : ∀ (a : Fin M.h → ℤ),
+      a ≠ 0 → Liouville.Launch.character m fun z => ∑ i, ↑(a i) * M.Z.hor (self.π z) i
+  Liouville.Launch.QuotientChart.C : Liouville.Coeff.Chart M
+  Liouville.Launch.QuotientChart.cases : (∃ v J,
+        Liouville.Tile.Skew J ∧ (∃ i, J i ≠ 0) ∧ ∀ (i j : Fin M.h), self.C.J v i j = ↑(J i j) / 2) ∨
+      ∃ F, ∀ (z : m.H), m.project z = F (Liouville.Abelian.angles fun i => 2 * Real.pi * M.Z.hor (self.π z) i)
+constructor:
+  Liouville.Launch.QuotientChart.mk {G : Type} [Group G] {Γ : Subgroup G} {P : Subgroup (ℝ → G)}
+    {B : Liouville.OrbitCharts} {m : Liouville.MalcevModel B} {D : ℕ} {M : Liouville.Tower.Model P Γ} (π : m.H →* G)
+    (lattice : ∀ a ∈ m.lattice, π a ∈ Γ)
+    (paths : ∀ (g : ℝ → m.H), Liouville.Tower.Closure.Poly (⇑m.coord) D g → ⇑π ∘ g ∈ P)
+    (bounded :
+      ∀ (C : ℝ),
+        ∃ C',
+          0 ≤ C' ∧
+            ∀ (a : m.H), Liouville.Tower.Closure.box (⇑m.coord) C a → Liouville.Tower.Closure.box M.coord C' (π a))
+    (tor : ∀ (a : Fin M.h → ℤ), a ≠ 0 → Liouville.Launch.character m fun z => ∑ i, ↑(a i) * M.Z.hor (π z) i)
+    (C : Liouville.Coeff.Chart M)
+    (cases :
+      (∃ v J, Liouville.Tile.Skew J ∧ (∃ i, J i ≠ 0) ∧ ∀ (i j : Fin M.h), C.J v i j = ↑(J i j) / 2) ∨
+        ∃ F, ∀ (z : m.H), m.project z = F (Liouville.Abelian.angles fun i => 2 * Real.pi * M.Z.hor (π z) i)) :
+    Liouville.Launch.QuotientChart m D M
+def Liouville.Launch.character : {B : Liouville.OrbitCharts} → (m : Liouville.MalcevModel B) → (m.H → ℝ) → Prop :=
+fun {B} m χ =>
+  (∀ (a b : m.H), χ (a * b) = χ a + χ b) ∧
+    (∀ a ∈ m.lattice, ∃ z, χ a = ↑z) ∧
+      (∃ a, χ a ≠ 0) ∧ ∃ D, ∀ (a : m.H), Liouville.Tower.Closure.box (⇑m.coord) 1 a → |χ a| ≤ D
+axiom Liouville.Literature.horizontal_factorization : Liouville.Launch.FactorInput
+def Liouville.Launch.FactorInput : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B) (K : ℝ) (f : B.Y → ℝ),
+  0 ≤ K →
+    Liouville.Observable K f →
+      ∀ (χ : m.H → ℝ),
+        Liouville.Launch.character m χ →
+          ∀ (b c : ℕ) (ε : ℝ),
+            0 < ε →
+              ∃ k N L,
+                ∀ H ≥ N,
+                  ∀ (x : ℕ) (g : ℝ → m.H),
+                    Liouville.Tower.Closure.Poly (⇑m.coord) m.degree g →
+                      ∀ (z : Polynomial ℝ),
+                        (∀ (t : ℝ), χ (g t) = Polynomial.eval t z) →
+                          Liouville.Collision.Horizontal z (Set.Icc (↑x) (↑x + ↑H)) b ↑c →
+                            ∃ y,
+                              Liouville.Launch.Mixture L k H y ∧
+                                ∀ i < H, |Liouville.Launch.sample m f g (x + 1 + i) - y i| ≤ ε
+def Liouville.Launch.Mixture : {d : ℕ} → Finset (Liouville.NilCatalog.Test d) → ℕ → ℕ → Liouville.Fit.Row → Prop :=
+fun {d} L k H y =>
+  ∃ u,
+    (∀ (j : Fin k),
+        (∀ (i : ℕ), u j i = 0) ∨
+          ∃ T ∈ L,
+            ∃ z ∈ Liouville.NilCatalog.maskedFamily T.A T.K T.q,
+              ∃ a b, a ≤ b ∧ b ≤ H ∧ ∀ (i : ℕ), u j i = if i ∈ Finset.Ico a b then z i else 0) ∧
+      ∀ i < H, y i = ∑ j, u j i
+axiom Liouville.Literature.local_nilsequence_sieve : Liouville.Launch.SieveInput
+def Liouville.Launch.SieveInput : Prop :=
+∀ (B : Liouville.OrbitCharts) (m : Liouville.MalcevModel B) (K : ℝ) (f : B.Y → ℝ),
+  0 ≤ K →
+    Liouville.Observable K f →
+      0 < m.dim →
+        ∀ (η : ℝ),
+          0 < η →
+            ∃ k N D C δ l L,
+              0 < k ∧
+                0 < δ ∧
+                  ∀ H ≥ N,
+                    ∀ (x : ℕ) (u : Liouville.Fit.Row),
+                      (∀ (i : ℕ), |u i| ≤ 1) →
+                        ∀ (ι : Type) (s : Finset ι),
+                          s.card = k + 1 →
+                            ∀ (a b : ι → ℕ) (g : ι → ℝ → m.H),
+                              (∀ j ∈ s,
+                                  x ≤ a j ∧
+                                    b j ≤ x + H ∧
+                                      H ≤ 10 * (b j - a j) ∧
+                                        Liouville.Tower.Closure.Poly (⇑m.coord) m.degree (g j) ∧
+                                          η * ↑H <
+                                            |∑ n ∈ Finset.Ioc (a j) (b j), u n * Liouville.Launch.sample m f (g j) n|) →
+                                (∃ i ∈ s,
+                                    ∃ j ∈ s,
+                                      i ≠ j ∧
+                                        Liouville.Launch.Comparable m D C x H (g i) (g j) ∧
+                                          Liouville.Launch.Comparable m D C x H (g j) (g i)) ∨
+                                  ∃ y,
+                                    Liouville.Launch.Mixture L l H y ∧
+                                      δ * ↑H < |∑ i ∈ Finset.range H, u (x + 1 + i) * y i|
+def Liouville.Launch.Comparable : {B : Liouville.OrbitCharts} →
+  (m : Liouville.MalcevModel B) → ℕ → ℝ → ℕ → ℕ → (ℝ → m.H) → (ℝ → m.H) → Prop :=
+fun {B} m D C x H g h =>
+  ∃ e γ,
+    Liouville.Tower.Closure.Poly (⇑m.coord) D e ∧
+      Liouville.Tower.Closure.Poly (⇑m.coord) D γ ∧
+        (∀ (n : ℤ), γ ↑n ∈ m.lattice) ∧
+          (∀ (t : ℝ), g t = e t * h t * γ t) ∧
+            ∀ (t : ℝ), |t - ↑x| ≤ 200 * ↑H → Liouville.Tower.Closure.box (⇑m.coord) C (e t)
+'Liouville.Literature.initial_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.horizontal_factorization,
+ Liouville.Literature.levent,
+ Liouville.Literature.local_nilsequence_sieve,
+ Liouville.Literature.malcev_quotient,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.initial_geometry : Liouville.NilCatalog.InitialGeometry
+def Liouville.omega : ℕ → ℕ :=
+fun n => n.primeFactorsList.length
+def Liouville.bit : ℕ → Liouville.Bit :=
+fun i => ⟨Liouville.omega (i + 1) % 2, ⋯⟩
+def Liouville.number : ℝ :=
+Real.ofDigits Liouville.bit
+def Liouville.Disjunctive : ℝ → Prop :=
+fun x => ∀ (k : ℕ) (w : Fin k → Liouville.Bit) (N : ℕ), ∃ n ≥ N, ∀ (i : Fin k), x.digits 2 (n + ↑i) = w i
+'Liouville.Literature.disjunctive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Liouville.Literature.cramer_uniformity,
+ Liouville.Literature.equal_box_leibman,
+ Liouville.Literature.horizontal_factorization,
+ Liouville.Literature.indicator_inverse,
+ Liouville.Literature.levent,
+ Liouville.Literature.local_nilsequence_sieve,
+ Liouville.Literature.malcev_quotient,
+ Liouville.Literature.nilsequence_estimates,
+ Liouville.Literature.odd_chowla,
+ Liouville.Literature.pilatte_linear,
+ Liouville.Literature.twisted_perron]
+Liouville.Literature.disjunctive : Liouville.Disjunctive Liouville.number
+Liouville.Literature.all_sign_patterns (k : ℕ) (w : Fin k → Liouville.Bit) (N : ℕ) :
+  ∃ n ≥ N, ∀ (i : Fin k), Liouville.sign (n + ↑i + 1) = 1 - 2 * ↑↑(w i)
+The endpoint has exactly the three standard axioms and the eleven documented external dependencies.

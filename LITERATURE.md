@@ -1,0 +1,115 @@
+# External results and their Lean statements
+
+The [core theorem](Liouville/LaunchFinish.lean) `Liouville.disjunctive_of_literature` takes ten explicit mathematical inputs. The [application](Liouville/TowerLiterature.lean) `Liouville.Literature.disjunctive` instantiates them with eleven external declarations. The count increases by one because the same Dirichlet GRH input is used in two implications.
+
+* [Liouville.Literature](Liouville/Literature.lean) declares inputs 1–5.
+* [Liouville.GeometryLiterature](Liouville/GeometryLiterature.lean) adds 6 and 7.
+* [Liouville.TowerLiterature](Liouville/TowerLiterature.lean) adds 8–11. The local hypotheses in 9–11 are stated in [LaunchLocal](Liouville/LaunchLocal.lean). None of them refers to the Liouville function, the prime band, a dense graph or a disjunctivity claim.
+
+The eleven declarations include consequences of the cited results in the conventions of this project. Their mathematical translations below are **outside the Lean proof**. In particular, the bibliography gives sources for the ingredients, and several displayed structures combine multiple results and changes of presentation. The main items to review are the quantifier order, the geometric constructions in 5–7 and 9–11, and the normalizations in 2, 4 and 8.
+
+Run `lake build Liouville.TowerLiterature` and then `lake env lean AuditLiterature.lean` for the [separate audit](literature-audit.txt). An axiom audit identifies the dependencies. It cannot certify that a cited theorem has been translated correctly.
+
+## What is assumed
+
+### 1. Dirichlet GRH
+
+**levent** assumes the nonvanishing statement for every positive modulus, including imprimitive characters. This is statement 3 in [Andrew Sutherland's record of the Lean checks](https://math.mit.edu/~drew/grh/). The type uses Mathlib's DirichletCharacter.LFunction. For $\Re s>1/2$ it excludes only the pole at $s=1$ for the principal character. The project does not link or recheck the external proof.
+
+### 2. The explicit formula under GRH
+
+**twisted_perron** assumes the standard implication from that nonvanishing result to [Prefix.FormulaInput](Liouville/PrefixFormula.lean). It is a separate analytic input. For each fixed character, uniformly in $v$, the remainder for $\sum_{n<x}\Lambda(n)\chi(n)n^{iv}$ after subtracting the principal pole is at most $C_\chi x^{3/4}\log^3(x(2+|v|))$ for sufficiently large real $x$.
+
+This is a weakened fixed-modulus consequence of the usual truncated Perron argument. See the analytic tools in [Davenport, Multiplicative Number Theory](https://doi.org/10.1007/978-1-4757-5927-3), [Pilatte, Appendix A](https://arxiv.org/abs/2604.26564) for the related prime bound, and the argument in Part II of the accompanying draft for the precise conventions. These sources need not state this exact Lean inequality verbatim. In particular, a claim about a sum over a dyadic band of primes alone would not give this hypothesis.
+
+For the uniformity in $v$, one may use a half-integer cutoff $y=\lceil x\rceil-1/2$ and Perron height $x^2+|v|+2$. The shift to the line $3/4$ now crosses the principal pole at $1+iv$ safely. On the new sides the zero count in unit intervals and the separation from zeros implied by GRH give a fixed-modulus logarithmic derivative bound $O_\chi(\log^2(x(2+|v|)))$. Integrating the kernel adds at most one log. The half-integer cutoff gives the usual $O(\log^2 x)$ truncation bound using $|\Lambda(n)|\le\log n$. Changing $y$ to $x$ in the main term costs $O(1)$ since its derivative has modulus one. Removing the missing prime powers for an imprimitive character costs $O_\chi(\log x)$.
+
+### 3. Odd logarithmic Chowla
+
+**odd_chowla** uses [Tao and Teräväinen](https://doi.org/10.1215/00127094-2019-0002) for odd-order logarithmically averaged correlations at distinct fixed offsets, including the classical single-site case. [OddInput](Liouville/Moments.lean) uses $X<n\le X^2$ and divides by the harmonic mass of that window. The offsets are a finite set, so there are no repeated sites.
+
+### 4. Gowers uniformity of the primes
+
+**cramer_uniformity** uses [Tao and Teräväinen, Theorem 1.4](https://arxiv.org/abs/2107.02158) in the fixed-accuracy form. For fixed $k\ge4$ and positive accuracy, choose a sufficiently large primorial $W$ first and then take the interval length large. The discrepancy is $\mathbf1_{(n,W)=1}W/\varphi(W)-\Lambda(n)$. The normalized interval cube in [IntervalNorm](Liouville/IntervalNorm.lean) divides by the cube of the interval indicator after zero extension. The assumption includes the change to this convention.
+
+Definition 1.1(iii) in that paper uses the normalized integer interval cube. For a cyclic ambient modulus greater than $2(L-1)$, the increments of parallel edges of a supported cube are identical as integers, since each lies in $[-L+1,L-1]$ and the increments agree modulo the modulus. Thus supported cubes lift uniquely. The common ambient normalization cancels. The error in Theorem 1.4 has a term tending to zero with $w$ and one tending to zero with $L$, so choose $W$ as the product of primes below a sufficiently large fixed $w$.
+
+### 5. The inverse theorem in polynomial coordinates
+
+**indicator_inverse** uses [Green and Tao, Definition 2.2 and Corollary 2.3](https://arxiv.org/abs/1002.2028v3) and [Green, Tao and Ziegler](https://arxiv.org/abs/1009.3998). The indicator and a single approximation schedule valid at every integer accuracy are essential. [MalcevBridge](Liouville/MalcevBridge.lean) converts integer accuracies to all positive real accuracies in Lean.
+
+The external statement includes a coordinate presentation of the usual bounded-complexity nilsequences. This translation is the part of the import most worth checking independently. It is not literally part of the printed corollary. At a fixed complexity, one uses finitely many rational Malcev models, taking a product and coordinate projections to allow a common target. Ordered Malcev coordinates of the second kind give the integer lattice and triangular rational multiplication. The metric upper bound in [MalcevModel](Liouville/MalcevModel.lean) is the quotient bound using right-invariant distance. Bounded-degree polynomial paths have bounded-degree ordinary coordinate polynomials. For compact parameter boxes use [Green–Tao–Ziegler, Lemmas B.9 and C.1](https://arxiv.org/abs/1009.3998). Apply cocompactness to the inverse polynomial if the lattice factor is on the left, then invert back. This gives right lattice reduction, which preserves the orbit. Clip the real indicator approximants to the unit interval if necessary. Polynomial multiplication and the quotient metric bound give polynomial sensitivity on prefixes. See Green and Tao's Appendix A and [The quantitative behaviour of polynomial orbits on nilmanifolds](https://arxiv.org/abs/0709.3562) for the underlying coordinate results. The external statement assumes these presentation steps. There is a version with this whole input exposed as an argument in the core library.
+
+### 6. The hierarchy of bounded-complexity nilsequences
+
+**nilsequence_estimates** has type [NilCatalog.LiteratureInput](Liouville/NilCatalogInputs.lean). The following presentation steps are included in the external input.
+
+* The inverse estimate is [Green, Tao and Ziegler, Theorem 1.3](https://arxiv.org/abs/1009.3998), using the normalized interval cube average and a real or imaginary part. Their Proposition C.2 gives a bounded Lipschitz lift of a polynomial nilsequence to a linear nilsequence with fixed parameters. The initial degree may be enlarged to accommodate the seed chart.
+* The direct estimate uses [Green and Tao, Linear equations in primes, Proposition 11.2](https://arxiv.org/abs/math/0606088). The application to arbitrary test functions via a uniform approximation with bounded dual norm appears in [Tao and Teräväinen, p. 36](https://arxiv.org/abs/2107.02158). Lean checks the passage from this approximation to the correlation estimate in [NilCatalogLiterature](Liouville/NilCatalogLiterature.lean).
+* To organize the targets, use the finite lists in the inverse theorem at accuracies $1/j$. At later levels include products of earlier targets, with the sum metric and growing Lipschitz budgets. Include the circle and the observable twice the distance to zero on the rotations $(n+1)/(2L)$. Take the restrictions of polynomial paths defined on all integers. For the backward translation required by **Shifts**, translate the underlying polynomial by $-c$ and restrict again. This gives the required equality at every $t\ge c$. These choices explain the nested family, coordinate projections, initial segments and shifts in the statement.
+* In [MalcevModel](Liouville/MalcevModel.lean) the rational triangular law on real coordinates describes a simply connected nilpotent group via the coordinate-tail central series. Integer points give a cocompact lattice by successive coordinate reduction. The coordinate formulas for powers are polynomial by summing the triangular recurrences. Differentiating at zero gives a triangular logarithm with rational coefficients. Coordinate changes preserve bounded degree. Repetition of the lower central filtration accommodates any fixed ordinary degree. A local upper metric bound transfers the Lipschitz estimates by chaining.
+
+### 7. Equal-sided quantitative Leibman theorem
+
+**equal_box_leibman** has type [NilCatalog.LeibmanInput](Liouville/NilCatalogCore.lean). This is the equal-side case of [Green and Tao, Theorem 8.6](https://arxiv.org/abs/0709.3562) with [the correction in Section 3](https://arxiv.org/abs/1311.6170). The project uses no claim for very short individual sides. The statement includes the following coordinate translations.
+
+* Use ordinary logarithmic coordinates on the product over cube vertices. The polynomial path and rationality conventions are those of Proposition 6.2, Lemma 6.7 and Appendix A of the same paper. The horizontal kernels are connected rational subgroups with the induced lattice. Rational linear combinations of logarithms of lattice points have an integral multiple exponentiating into the lattice. One-parameter flows have a uniform Lipschitz bound on compact translates. These facts enter **BaseLayers**.
+* For **LocalLeibman**, transport to the rational subgroup, translate the test on the left by the specified compact set, and extend forward polynomial paths to the integer lattice. Use a finite list of bounded-frequency horizontal characters lifted to real characters. Replace a box starting at one by a box starting at zero via a shift of the polynomial. Pascal's identity writes each translated nonconstant coefficient as an integer sum of coefficients of at least that degree. The resulting constants may depend on the fixed nilmanifold, test bounds, degree and accuracy.
+
+For a compatible filtration in the triangular model one can choose successive coordinate weights doubling at each step, starting above the required degree in the adapted coordinates. Commuting two elements advances the later coordinate tail by at least one, which suffices for this filtration. To extend a forward filtered polynomial, take iterated unit differences. By triangularity, the ordinary difference of sufficiently high order in each coordinate is a polynomial in shifts of the earlier coordinates. Induction and discrete summation give an ordinary polynomial extension. The filtration identities then extend by polynomial identity.
+
+Inputs 6 and 7 are packaged mathematical corollaries. The cited papers do not state the Lean structures verbatim. The coordinate arguments above require independent review.
+
+### 8. Expansion of a prime dilation graph
+
+**pilatte_linear** assumes the linear congruence version of [Cédric Pilatte, Improved bounds for the Fourier uniformity conjecture, Lemma A.1](https://arxiv.org/abs/2604.26564), conditional on GRH. See [CoeffInput](Liouville/CoeffInput.lean) for the exact statement. It counts tuples with $|px-qy|\le P/10$ and $q a_x=p b_y$ modulo $e$, with $pq$ coprime to $e$ and the two labels units.
+
+* Fix the modulus exponent before choosing the constants. The prime band eventually exceeds every fixed logarithmic power, including the threshold depending on that exponent in footnote 8. The sequential specialization uses tolerance $1/10$ for sufficiently large $Y$, with $Y\ge P^3$.
+* The printed lemma introduces labels on the first multiset and uses labels on both. To cover the two maps in the Lean type, take both multisets equal to the union of two labeled copies of the vertex sets $U$ and $V$. Their total multiplicity per unit interval is at most four by separation. To retain the $|U||V|$ main term when sizes differ, partition the larger set into pieces of size at most the smaller nonzero cardinality, apply the equal-multiset bound separately to each piece paired with the smaller set, and sum. There are at most twice the ratio of the cardinalities many pieces. This gives the main term up to a constant and an error with $\max(|U|,|V|)$. The empty-set cases are trivial.
+* Changing to a half-open prime band costs at most a constant in the main term for large $P$ by the prime number theorem. If the left endpoint must be added, a fixed endpoint prime has at most a bounded number of partners in the opposite vertex set for each other prime and each vertex, by separation. Its contribution is $O(P\max(|U|,|V|))$, absorbed by reducing the saving exponent if necessary.
+
+Lean derives the earlier modulus-one version **pilatte_expansion** and the normalized linear bound from this input. The powered congruence argument and denominator selection are [proved in the core](COEFFICIENTS.md). There is no external assumption for either.
+
+### 9. Coordinates on the quotient of class at most two
+
+**malcev_quotient** supplies [ChartInput](Liouville/LaunchLocal.lean). This is the Mal’cev coordinate description of the quotient by the third lower central subgroup, specialized to the structures of this project. The coordinate facts used here are in [Green and Tao, Appendix A, especially Lemmas A.2–A.3 and Propositions A.9–A.10](https://arxiv.org/abs/0709.3562) and [Matomäki, Radziwiłł, Tao, Teräväinen and Ziegler, Section 4.1 and Appendix B](https://arxiv.org/abs/2007.15644). Write MRTTZ for the latter paper.
+
+Here is the mathematical construction included in the import.
+
+1. For the triangular group $H$ in [MalcevModel](Liouville/MalcevModel.lean), the coordinate tails form a rational central series. Use a rational Mal’cev basis adapted to the projected lattice in $G=H/H_3$ and to its commutator subgroup. The quotient map sends the original lattice into the projected one. Its coordinates are polynomial and bounded on each bounded box. The projected horizontal lattice in this basis is the full integer lattice. Each nonzero integer form on these coordinates pulls back to a nonzero real character that is integral on the original lattice and bounded near the identity.
+2. Write $u,v$ for the horizontal and central coordinates of the logarithm. In this basis the horizontal basis brackets have integral central coordinates, by taking commutators of lattice elements. Use $u,2v$ as the chart coordinates. The class-two BCH law reads
+   $$(u,z)(u',z')=(u+u',z+z'+[u,u']).$$
+   The bracket here is in the original central basis. Both chart vectors are integral on lattice elements, by the ordered exponential formula. This gives the coordinate gap, separation, bounded products and inverses, and the integral conjugation forms of [Layer](Liouville/RigidLayer.lean). Take twice the bracket matrix for the integer matrix in the nonabelian alternative, so its half gives the coefficient of the product law. If $H$ is nonabelian then $H_2/H_3$ is nontrivial by nilpotence. In the abelian case the quotient is $H$ and the angular coordinates $2\pi u$ recover the entire orbit point continuously.
+3. For any specified degree $D$ the projected polynomial paths have bounded ordinary degree. Choose a bound $r$ large enough and use horizontal degree at most $r$ and central degree at most $2r$. This is a path group under the displayed law, stable under positive real dilations. This choice is made after the full-group sieve has returned a degree bound for its error polynomials.
+4. Exact lattice membership in [Tower.Charts](Liouville/TowerLattice.lean) uses coordinates of the **second** kind. Suppose $g(ua n)$ is integral at all integer $n$, where $a$ is a positive integer. Its second-kind coordinates are ordinary polynomials in $n$ taking integral values, hence have rational coefficients by interpolation. Substitute $n/a$ and use the rational power law in second-kind coordinates. Thus the coordinates of $g(un)^k$ are rational polynomials in $n,k$, including negative integer powers. Testing each for integrality gives precisely the required finite list of forms. Having integral doubled log coordinates alone would be insufficient.
+
+The [projection of a comparison](Liouville/LaunchCompare.lean) and the use of the projected torus observable or commutator are proved in Lean.
+
+### 10. Rational horizontal factorization
+
+**horizontal_factorization** supplies [FactorInput](Liouville/LaunchLocal.lean). It is the one-character factorization in the proof of [Green and Tao, Proposition 9.2](https://arxiv.org/abs/0709.3562), with the rational translate argument from [MRTTZ, proof of Proposition 4.4](https://arxiv.org/abs/2007.15644). The input is a pointwise approximation of a polynomial nilsequence. It involves no arithmetic weight. Here are the details of the specialization.
+
+A nonzero real homomorphism $\chi$ bounded near the identity is continuous, by taking large powers of sufficiently small elements. Its image on the lattice is $r\mathbb Z$ for a positive integer $r$, since a homomorphism zero on the lattice would factor through a compact space. Choose $\lambda$ in the lattice with $\chi(\lambda)=r$. Under the hypothesis $\chi(g(t))=U(t)+V(t)$ put
+$$e(t)=\lambda^{U(t)/r},\qquad \gamma(t)=\lambda^{V(t)/r},\qquad
+h(t)=e(t)^{-1}g(t)\gamma(t)^{-1}.$$
+Real powers are defined by the exponential. Then $h$ has bounded degree in the proper connected rational normal subgroup $\ker\chi$. If the degree bound is $b$, integer-valuedness of $V$ implies $b! V$ has integer coefficients by finite differences. Thus $V(n)\bmod r$ has period dividing $r b!$. Each residue gives a fixed representative $y=\lambda^{j/r}$ for the right translate. Conjugate $h$ by $y$ to write the orbit point as $e(t)y(y^{-1}h(t)y)\Gamma$ at these integers.
+
+On $[x,x+H]$, the bound on $U$ and fixed degree give $|U'|\ll_{b,c}1/H$ by rescaling to a unit interval. On a bounded number of pieces freeze $e$ with error at most the prescribed accuracy in the observable, uniformly in the point by compactness. The frozen left translates have uniformly bounded Lipschitz norm on the kernel quotient. Apply the ordinary coordinate representation of section 5 on that quotient. Subinterval indicators and residue masks give exactly a [Mixture](Liouville/LaunchLocal.lean), padded by zero if necessary. Its number of terms and chart list are fixed before $x,H,g$ are chosen.
+
+[Launch.horizontal](Liouville/LaunchHorizontal.lean) proves the resulting correlation exclusion. [Launch.guarding](Liouville/LaunchGuard.lean) enumerates all the fixed tests needed in the induction.
+
+### 11. Local nilsequence large sieve
+
+**local_nilsequence_sieve** supplies [SieveInput](Liouville/LaunchLocal.lean). The source is [MRTTZ, Proposition 4.11, Definition 4.9 and Proposition 4.10](https://arxiv.org/abs/2007.15644v3). This is the local proposition for an arbitrary bounded common weight. The global length range of the short-interval results in that paper is unnecessary here.
+
+* Enlarge the fixed filtration to contain the chosen ordinary coordinate degrees by repeating each lower central level sufficiently often. The ordinary polynomial and filtered conventions are related by the rational coordinate changes of section 6 and MRTTZ Section 4.1, Lemma 4.2 and Appendix B.
+* Use the real interval $[x+1/2,x+H+1/2]$ and similarly $[a_j+1/2,b_j+1/2]$. Their integer points agree with the Lean sums. The small intervals are contained in the large one and have lengths between $H/10$ and $H$. Extend the common real weight by zero outside the large interval. This makes the subinterval alternatives on $500I$ apply inside the original window by intersection. A lower bound $\eta H$ implies the required normalized correlation.
+* Choose $k$ at least the bound for case (i). In case (ii) the right polynomial is lattice-valued on the integers. Symmetry gives both orientations. Polynomial interpolation, as in (28) of MRTTZ, extends boundedness of the left factor to $|t-x|\le 200H$ with another fixed constant. All coordinate degrees remain bounded in terms of the fixed filtration.
+* In case (iii) separate the bounded-denominator right factors into residue classes. In rational Mal’cev coordinates the polynomial formula for $\gamma(n)^{-1}\gamma(n+Q)$ has integral second-kind coordinates for a sufficiently divisible fixed $Q$. At a fixed residue the right coset has a representative from a finite list, by bounded denominators and reduction to a compact fundamental region. For such a representative $y$ use the conjugate rational subgroup $y^{-1}\widetilde G y$ with its induced lattice and absorb the constant left multiplier and $y$ into the observable. This is the argument on pp. 46–47 of MRTTZ. A compact set of multipliers in the ambient group suffices. The reduction also works if the rational right factor has a nonintegral constant term. It needs only periodic rational cosets.
+* For case (iv), expand the commuting projections by MRTTZ Lemma 4.6 and the calculation preceding (83). Every term of the difference contains an average over a nontrivial connected normal rational subgroup. It is a Lipschitz observable on a strictly lower-dimensional quotient. The list is finite.
+
+Translate every lower orbit to start at $x+1$ and restrict to the appropriate subinterval. Normalize the finitely many Lipschitz observables to have absolute value at most one, reducing the positive correlation threshold as necessary. One can select a term by the triangle inequality. The Lean statement also allows a bounded sum. The finite chart construction of section 5 provides a common finite menu of lower tests. The constants, menu and number of terms can all be chosen before the interval and the common weight. No conclusion about a positive fraction of pairs is assumed. That step is [proved in Lean](Liouville/LaunchDense.lean).
+
+## Scope of the check
+
+The [audit](literature-audit.txt) gives the exact dependencies of the endpoint. The core proves the [initial graph construction](INITIAL-GRAPH.md), [local tower](LOCAL-TOWER.md), [coefficient reduction](COEFFICIENTS.md), [logarithmic mesh](LOG-MESH.md) and their use in disjunctivity. The cited statements, including the translations described above, are external premises. Their correctness and applicability require mathematical review beyond the build.
